@@ -34,14 +34,3 @@ def __getattr__(name):
 
         return getattr(import_module(f".{_LAZY[name]}", __name__), name)
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
-
-
-def main():
-    """Print the available tools"""
-    print(f"""pymodeflow {__version__}
-
-  snap-pod   snapshotPOD         (also: python3 -m modeflow.snap_pod)
-  spod       spectralPOD         (also: python3 -m modeflow.spod)
-  dmd        DMD                 (also: python3 -m modeflow.dmd)
-
-Run `snap-pod --help` or `spod --help`. Documentation: see README.md.""")

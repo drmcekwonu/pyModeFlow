@@ -100,6 +100,8 @@ class SnapshotPOD:
                  dpi=300,
                  progress=True):
 
+        if num_modes < 1:
+            raise ValueError("num_modes must be >= 1")
         if component not in COMPONENTS:
             raise ValueError(f"component must be one of {COMPONENTS}")
         if order not in ("F", "C"):

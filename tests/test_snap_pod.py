@@ -1,7 +1,8 @@
 import numpy as np
 import pytest
-from pymodeflow import SnapshotPOD
-from pymodeflow.snap_pod import main
+
+from modeflow import SnapshotPOD
+from modeflow.snap_pod import main
 
 
 def run(src, **kw):
@@ -48,7 +49,7 @@ def test_save_layout_and_rebuild_from_files(lowrank_npz, tmp_path):
     assert out.parent.name.startswith("lowrank_") and out.name == "U"   # <stem>_<date>/<component>
     # at least the optimal rank is stored even though only 2 modes were requested
     assert np.load(out / "POD_modes.npy").shape == (54, 3)
-    for name in ("POD_coefficients.npy", "POD_mean.npy", "POD_info.npz", "eigs_result.csv",
+    for name in ("POD_coefficients.npy", "POD_mean.npy", "POD_info.npz", "mode_energies.csv",
                  "energy_ratio.png", "mode_1.png", "PSD.png", "psd_result_mode_1.csv"):
         assert (out / name).exists(), name
     with np.load(out / "POD_info.npz") as z:
@@ -117,7 +118,6 @@ def test_invalid_arguments(lowrank_npz, kw, msg):
     args.update(kw)
     with pytest.raises(ValueError, match=msg):
         SnapshotPOD(p, **args)
-
 
 def test_missing_file_and_component(tmp_path, lowrank_npz):
     with pytest.raises(FileNotFoundError):

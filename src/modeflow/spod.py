@@ -575,9 +575,17 @@ class SpectralPOD:
 
         jobs = [(j, k) for j in marks for k in range(nm)]
         for j, k in _bar(jobs, "Plotting SPOD modes", "mode", progress):
-            out = (None if output_dir is None
-                   else Path(output_dir) / f"SPOD_mode{k + 1}_f{freq[j]:.4g}Hz.png")
-            _draw_mode(np.asarray(modes[j][:, k]), dim, order, out, dpi, visualize)
+            phi = np.asarray(modes[j][:, k])
+            if output_dir is None:
+                out = None
+            else:
+                stem = f"SPOD_mode{k + 1}_f_{freq[j]:.4g}Hz"
+                output_path = Path(output_dir)
+                out = output_path / f"{stem}.png"
+                # Preserve the full complex mode, not just the real part shown in the plot.
+                mode = phi if dim is None else _unflatten(phi[None, :], dim, order)[0]
+                np.save(output_path / f"{stem}.npy", mode)
+            _draw_mode(phi, dim, order, out, dpi, visualize)
 
 
 SPOD = SpectralPOD

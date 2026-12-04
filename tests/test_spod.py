@@ -1,9 +1,9 @@
 import numpy as np
 import pytest
 import scipy.signal as ss
-from pymodeflow import SPOD, SpectralPOD
-from pymodeflow.spod import _auto_nfft, _make_window, _select_peaks, main
 
+from modeflow import SPOD, SpectralPOD
+from modeflow.spod import _auto_nfft, _make_window, _select_peaks, main
 from tests.conftest import DT, NT
 
 NFFT = 250
@@ -174,7 +174,7 @@ def test_cli_save_and_replot(npz_c, tmp_path):
     main(["replot", "-p", str(out), "--freqs", "5", "-m", "1", "-o", str(tmp_path / "sel" / "modes"),
           "--dpi", "50", "--no-progress"])
     arr = np.load(next((tmp_path / "sel" / "modes").glob("SPOD_mode1_f*Hz.npy")))
-    assert arr.shape == (10, 8) and np.iscomplexobj(arr)                   # 2D mode (nx, ny)
+    assert arr.shape == (10, 8) and np.iscomplexobj(arr)
     assert next((tmp_path / "sel" / "modes").glob("SPOD_mode1_f*Hz.png")).exists()
 
 
