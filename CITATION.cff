@@ -1,0 +1,114 @@
+cff-version: 1.2.0
+message: >-
+  If you use pyModeFlow in your work, please cite the software with the metadata below
+  and also cite the papers listed under "references", which describe the methods it implements.
+title: "pyModeFlow: Snapshot Proper Orthogonal Decomposition (snapshot POD), Spectral Proper Orthogonal Decomposition (SPOD) and Dynamic Mode Decomposition (DMD) of time-resolved experimental and schlieren image data"
+type: software
+authors:
+  - family-names: Ekwonu         
+    given-names: Michael Chukwuemeka
+version: 0.1.0                  
+date-released: 2026-12-03
+license: MIT
+repository-code: "https://github.com/mcekwonu/pyModeFlow"
+url: "https://github.com/mcekwonu/pyModeFlow"
+doi: 10.5281/zenodo.24769536    
+keywords:
+  - Experimental Fluid dynamics
+  - PIV
+  - snapshot proper orthogonal decomposition
+  - spectral proper orthogonal decomposition
+  - dynamic mode decomposition
+  - fluid mechanics
+  
+references:
+  - type: article
+    authors:
+      - family-names: Schmidt
+        given-names: Oliver T.
+      - family-names: Colonius
+        given-names: Tim
+    title: "Guide to Spectral Proper Orthogonal Decomposition"
+    journal: "AIAA Journal"
+    volume: 58
+    issue: 3
+    start: 1023
+    end: 1033
+    year: 2020
+    doi: 10.2514/1.J058809
+    notes: "SPOD-Welch algorithm implemented in modeflow.spod"
+    
+  - type: article
+    authors:
+      - family-names: Towne
+        given-names: Aaron
+      - family-names: Schmidt
+        given-names: Oliver T.
+      - family-names: Colonius
+        given-names: Tim
+    title: "Spectral proper orthogonal decomposition and its relationship to dynamic mode decomposition and resolvent analysis"
+    journal: "Journal of Fluid Mechanics"
+    volume: 847
+    start: 821
+    end: 867
+    year: 2018
+    doi: 10.1017/jfm.2018.283
+    
+  - type: article
+    authors:
+      - family-names: Welch
+        given-names: Peter
+    title: "The use of fast Fourier transform for the estimation of power spectra: a method based on time averaging over short, modified periodograms"
+    journal: "IEEE Transactions on Audio and Electroacoustics"
+    volume: 15
+    issue: 2
+    start: 70
+    end: 73
+    year: 1967
+    doi: 10.1109/TAU.1967.1161901
+    
+  - type: article
+    authors:
+      - family-names: Sirovich
+        given-names: Lawrence
+    title: "Turbulence and the dynamics of coherent structures. Part I: Coherent structures"
+    journal: "Quarterly of Applied Mathematics"
+    volume: 45
+    issue: 3
+    start: 561
+    end: 571
+    year: 1987
+    notes: "method of snapshots used by modeflow.snap_pod"
+   
+   - type: article
+     authors:
+     	- family-names: Schmid
+     	  given-names: P. J. 
+     title: "Dynamic mode decomposition of numerical and experimental data"
+     journal: "Journal of Fluid Mechanics"
+     volume: 656
+     start: 5
+     end: 28
+     year: 2010
+     doi: 10.1017/S0022112010001217
+     
+    - type: book chapter
+      authors: 
+      	- family-names: Kutz
+      	  given-names: J. Nathan
+      	- family-names: Brunton
+      	  given-names: Steven L.
+      	- family-names: Brunton
+      	  given-names: Bingni W. 
+      	- family-names: Proctor
+      	  given-names: Joshua L.      
+      title = Chapter 1: Dynamic Mode Decomposition: An Introduction
+      booktitle = Dynamic Mode Decomposition
+      start: 1
+      end: 24
+      year: 
+      doi: 10.1137/1.9781611974508.ch1
+      url: https://epubs.siam.org/doi/abs/10.1137/1.9781611974508.ch1
+      doi: 10.1137/1.9781611974508.ch1
+      notes: "DMD used implemented by modeflow:dmd"
+

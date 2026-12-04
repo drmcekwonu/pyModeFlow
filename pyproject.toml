@@ -1,0 +1,80 @@
+[build-system]
+requires = ["setuptools>=64", "setuptools-scm>=8"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pymodeflow"
+dynamic = ["version"]                      # taken from the git tag (vX.Y.Z) by setuptools-scm
+description = "Python framework for Snapshot POD, spectral POD (SPOD, Welch's method) and Dynamic Mode Decomposition (DMD) of time-resolved experimental and schlieren imaging data"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { file = "LICENSE" }
+authors = [{ name = "Ekwonu Michael Chukwuemeka" }]
+keywords = ["DMD", "PIV", "POD", "SPOD", "spectral POD", "modal decomposition", "fluid mechanics",
+            "turbulence", "coherent structures", "Schlieren Imaging"]
+
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
+
+dependencies = [
+    "numpy>=1.22",
+    "scipy>=1.8",
+    "matplotlib>=3.5",
+    "tqdm>=4.60",
+]
+
+[project.optional-dependencies]
+mat73 = ["h5py>=3.0"]                    
+dev = ["pytest>=7", "pytest-cov", "ruff", "build", "twine"]
+docs = ["mkdocs-material"]
+
+[project.urls]
+Homepage = "https://github.com/drmcekwonu/pyModeFlow"
+Documentation = "https://drmcekwonu.github.io/pyModeFlow"
+Repository = "https://github.com/drmcekwonu/pyModeFlow"
+Issues = "https://github.com/drmcekwonu/pyModeFlow/issues"
+Changelog = "https://github.com/drmcekwonu/pyModeFlow/blob/main/CHANGELOG.md"
+
+[project.scripts]
+snap-pod = "modeflow.snap_pod:main"
+spod = "modeflow.spod:main"
+dmd = "modeflow.dmd:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["modeflow*"]
+
+[tool.setuptools.package-data]
+modeflow = ["py.typed"]
+
+[tool.setuptools_scm]
+version_file = "src/modeflow/_version.py"
+fallback_version = "0.1.0"                 # used when there is no git metadata (e.g. a zip download)
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.coverage.run]
+source = ["modeflow"]
+omit = ["src/modeflow/_version.py"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
+extend-exclude = ["src/modeflow/_version.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]

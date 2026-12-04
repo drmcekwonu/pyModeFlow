@@ -1,0 +1,15 @@
+site_name: pyModeFlow
+site_description: Snapshot POD, spectral POD and Dynamic Mode Decomposition (DMD) of time-resolved experimental and schlieren image data
+repo_url: https://github.com/drmcekwonu/pyModeFlow
+theme:
+  name: material
+nav:
+  - Home: index.md
+  - Data format: data-format.md
+  - snap-pod (snapshot POD): snap-pod.md
+  - spod (spectral POD): spod.md
+  - dmd (DMD): dmd.md
+  - Python API: api.md
+  - Citing: citing.md
+  - Releasing: releasing.md
+  - Roadmap: roadmap.md

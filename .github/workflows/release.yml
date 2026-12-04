@@ -1,0 +1,62 @@
+name: Release
+
+# Push a tag such as v0.2.0 (or v0.2.0rc1 for a pre-release) to publish:
+#   stable tags      -> PyPI + GitHub release
+#   pre-release tags -> TestPyPI + GitHub pre-release
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      stable: ${{ steps.kind.outputs.stable }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - id: kind
+        run: |
+          if [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then echo "stable=true" >> "$GITHUB_OUTPUT"; else echo "stable=false" >> "$GITHUB_OUTPUT"; fi
+      - run: pip install build twine pytest && pip install -e ".[dev]" && pytest
+      - run: python -m build && twine check --strict dist/*
+      - uses: actions/upload-artifact@v4
+        with: { name: dist, path: dist/ }
+
+  publish-pypi:
+    needs: build
+    if: needs.build.outputs.stable == 'true'
+    runs-on: ubuntu-latest
+    environment: { name: pypi, url: "https://pypi.org/project/pyModeFlow/" }
+    permissions: { id-token: write }          # PyPI trusted publishing, no API token needed
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: dist, path: dist/ }
+      - uses: pypa/gh-action-pypi-publish@release/v1
+
+  publish-testpypi:
+    needs: build
+    if: needs.build.outputs.stable != 'true'
+    runs-on: ubuntu-latest
+    environment: { name: testpypi, url: "https://test.pypi.org/project/pyModeFlow/" }
+    permissions: { id-token: write }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: dist, path: dist/ }
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with: { repository-url: "https://test.pypi.org/legacy/" }
+
+  github-release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: dist, path: dist/ }
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          generate_release_notes: true
+          prerelease: ${{ needs.build.outputs.stable != 'true' }}
