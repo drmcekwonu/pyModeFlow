@@ -9,9 +9,46 @@ All notable changes to this project are documented here. The format follows
 ### Planned
 - See [docs/roadmap.md](docs/roadmap.md).
 
-## [0.1.0] - 2026-12-02
+## [0.1.0] - 2026-12-03
 
 First packaged release. It combines two standalone scripts into one installable package.
+
+# pyModeFlow v0.1.1 – First Official Release
+
+## Overview
+
+pyModeFlow is a Python package for modal decomposition and flow-field analysis, providing tools for extracting dominant spatial and temporal structures from flow data.
+
+## Features
+
+- Spectral Proper Orthogonal Decomposition (SPOD).
+- Snapshot Proper Orthogonal Decomposition (Snapshot POD).
+- Dynamic Mode Decomposition (DMD).
+- Command-line interfaces for supported decomposition methods.
+- Flow-field visualization and data export.
+- Support for reproducible computational workflows.
+
+## Installation
+
+```bash
+pip install modeflow
+```
+
+## Release
+
+Version: 0.1.1
+
+This is the first official stable release of pyModeFlow.
+
+### Improved
+- Input validation and error handling.
+- SPOD mode saving and replotting functionality.
+- Snapshot POD parameter validation.
+
+### Testing
+- Automated pytest test suite.
+- Verification of SPOD and Snapshot POD workflows.
+- CLI save and replot testing.
 
 ### Added
 - `snap-pod` / `modeflow.SnapshotPOD`: snapshot POD by the method of snapshots (modes,
@@ -32,3 +69,10 @@ First packaged release. It combines two standalone scripts into one installable 
 - The class of the `snap_pod.py` script was named `SnapshotPOD` so that it cannot be confused with 
 *spectral* POD, which is `SpectralPOD` (alias `SPOD`).
 - `snap-pod`, `spod` and `dmd` keeps `--order C` as its default flatten order.
+
+
+## Quality Assurance
+
+- Project cleaned and rebuilt.
+- Automated test suite executed.
+- Core functionality and command-line workflows tested.
