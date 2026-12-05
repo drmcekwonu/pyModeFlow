@@ -32,7 +32,7 @@ jobs:
     environment: { name: pypi, url: "https://pypi.org/project/pyModeFlow/" }
     permissions: { id-token: write }          
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with: { name: dist, path: dist/ }
       - uses: pypa/gh-action-pypi-publish@release/v1
 
@@ -43,7 +43,7 @@ jobs:
     environment: { name: testpypi, url: "https://test.pypi.org/project/pyModeFlow/" }
     permissions: { id-token: write }
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with: { name: dist, path: dist/ }
       - uses: pypa/gh-action-pypi-publish@release/v1
         with: { repository-url: "https://test.pypi.org/legacy/" }
@@ -53,7 +53,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions: { contents: write }
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with: { name: dist, path: dist/ }
       - uses: softprops/action-gh-release@v2
         with:
