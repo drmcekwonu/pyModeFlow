@@ -1151,66 +1151,87 @@ two-dimensional data. At least two Welch blocks are required after the
 segmentation parameters have been resolved.</p>
 <h2 id="algorithm">Algorithm</h2>
 <p>SPOD uses the cross-spectral density (CSD) of the fluctuating data. Let</p>
-<p>[ Q = [q_0,q_1,<code>\ldots</code>{=tex},q_{N_t-1}]
-<code>\in</code>{=tex}<code>\mathbb{R}</code>{=tex}\^{N<code>\times</code>{=tex}N_t}. ]</p>
+<div class="arithmatex">\[
+Q = [q_0,q_1,\ldots,q_{N_t-1}] \in \mathbb{R}^{N\times N_t}.
+\]</div>
 <p>The temporal mean is removed at each spatial point:</p>
-<div class="arithmatex">\[ q'*k = q_k-`\overline `{=tex}q,`\qquad`{=tex}
-`\overline `{=tex}q=`\frac{1}{N_t}`{=tex}`\sum`{=tex}*{k=0}\^{N_t-1}q_k.
+<div class="arithmatex">\[
+q'_k = q_k-\overline q,\qquad
+\overline q=\frac{1}{N_t}\sum_{k=0}^{N_t-1}q_k.
 \]</div>
 <p>The fluctuation snapshots are divided into overlapping Welch blocks. For
-block length (N_{<code>\mathrm{FFT}</code>{=tex}}) and overlap
-(N_{<code>\mathrm{ovlp}</code>{=tex}}), the block step is</p>
+block length <span class="arithmatex">\(N_{\mathrm{FFT}}\)</span> and overlap <span class="arithmatex">\(N_{\mathrm{ovlp}}\)</span>, the
+block step is</p>
 <div class="arithmatex">\[
-N\_{`\mathrm{step}`{=tex}}=N\_{`\mathrm{FFT}`{=tex}}-N\_{`\mathrm{ovlp}`{=tex}},
+N_{\mathrm{step}}=N_{\mathrm{FFT}}-N_{\mathrm{ovlp}},
 \]</div>
 <p>and the number of complete blocks is</p>
-<div class="arithmatex">\[ N\_{`\mathrm{blk}`{=tex}}= `\left`{=tex}`\lfloor`{=tex}
-`\frac{N_t-N_{\mathrm{ovlp}}}`{=tex}
-{N\_{`\mathrm{FFT}`{=tex}}-N\_{`\mathrm{ovlp}`{=tex}}}
-`\right`{=tex}`\rfloor`{=tex}. \]</div>
-<p>For a block (k), a selected window (w_j) is applied before the discrete
+<div class="arithmatex">\[
+N_{\mathrm{blk}}=
+\left\lfloor
+\frac{N_t-N_{\mathrm{ovlp}}}
+{N_{\mathrm{FFT}}-N_{\mathrm{ovlp}}}
+\right\rfloor.
+\]</div>
+<p>For a block <span class="arithmatex">\(k\)</span>, a selected window <span class="arithmatex">\(w_j\)</span> is applied before the discrete
 Fourier transform:</p>
-<div class="arithmatex">\[ `\widehat `{=tex}q\^{(k)}(f_m)= `\frac{a_w}{N_{\mathrm{FFT}}}`{=tex}
-`\sum`{=tex}*{j=0}\^{N*{`\mathrm{FFT}`{=tex}}-1} w_j
-q'*{kN*{`\mathrm{step}`{=tex}}+j}
-e\^{-i2`\pi `{=tex}jm/N\_{`\mathrm{FFT}`{=tex}}}. \]</div>
+<div class="arithmatex">\[
+\widehat q^{(k)}(f_m)=
+\frac{a_w}{N_{\mathrm{FFT}}}
+\sum_{j=0}^{N_{\mathrm{FFT}}-1}
+w_j q'_{kN_{\mathrm{step}}+j}
+e^{-i2\pi jm/N_{\mathrm{FFT}}}.
+\]</div>
 <p>The frequency bins are</p>
-<div class="arithmatex">\[ f_m=`\frac{m}{N_{\mathrm{FFT}}\,dt}`{=tex}, `\qquad`{=tex}
-m=0,`\ldots`{=tex},`\left`{=tex}`\lfloor`{=tex}`\frac{N_{\mathrm{FFT}}}{2}`{=tex}`\right`{=tex}`\rfloor`{=tex}.
+<div class="arithmatex">\[
+f_m=\frac{m}{N_{\mathrm{FFT}}\,dt},
+\qquad
+m=0,\ldots,\left\lfloor\frac{N_{\mathrm{FFT}}}{2}\right\rfloor.
 \]</div>
 <p>For real-valued input, the implementation uses the real FFT and retains
 the non-negative frequencies.</p>
 <p>At each frequency, the Fourier realizations form a matrix</p>
-<p>[ <code>\widehat</code>{=tex}Q(f)=
-[<code>\widehat</code>{=tex}q^{(1)}(f),<code>\ldots</code>{=tex},<code>\widehat</code>{=tex}q^{(N_{<code>\mathrm{blk}</code>{=tex}})}(f)]
-<code>\in</code>{=tex}<code>\mathbb{C}</code>{=tex}\^{N<code>\times</code>{=tex}N_{<code>\mathrm{blk}</code>{=tex}}}.
-]</p>
+<div class="arithmatex">\[
+\widehat Q(f)=
+[\widehat q^{(1)}(f),\ldots,\widehat q^{(N_{\mathrm{blk}})}(f)]
+\in\mathbb{C}^{N\times N_{\mathrm{blk}}}.
+\]</div>
 <p>The weighted sample CSD is</p>
-<div class="arithmatex">\[ `\widehat `{=tex}C(f)= `\frac{\widehat Q(f)\widehat Q(f)^H_W}`{=tex}
-{N\_{`\mathrm{blk}`{=tex}}-`\mathrm{ddof}`{=tex}}, \]</div>
-<p>where the implementation applies the diagonal spatial weights (W) in the
+<div class="arithmatex">\[
+\widehat C(f)=
+\frac{\widehat Q(f)\widehat Q(f)^H_W}
+{N_{\mathrm{blk}}-\mathrm{ddof}},
+\]</div>
+<p>where the implementation applies the diagonal spatial weights <span class="arithmatex">\(W\)</span> in the
 inner product. It solves the smaller method-of-snapshots eigenproblem:</p>
-<div class="arithmatex">\[ `\frac{1}{N_{\mathrm{blk}}-\mathrm{ddof}}`{=tex}
-`\widehat `{=tex}Q(f)\^H W`\widehat `{=tex}Q(f),`\Psi`{=tex}(f) =
-`\Psi`{=tex}(f)`\Lambda`{=tex}(f). \]</div>
+<div class="arithmatex">\[
+\frac{1}{N_{\mathrm{blk}}-\mathrm{ddof}}
+\widehat Q(f)^H W\widehat Q(f)\,\Psi(f)
+=
+\Psi(f)\Lambda(f).
+\]</div>
 <p>The spatial modes are obtained from the Fourier realizations and
 eigenvectors, then normalized so that</p>
-<div class="arithmatex">\[ `\Phi`{=tex}(f)\^H W`\Phi`{=tex}(f)=I. \]</div>
+<div class="arithmatex">\[
+\Phi(f)^H W\Phi(f)=I.
+\]</div>
 <p>The modes are defined up to a complex phase. The implementation fixes
 this phase so that the largest-magnitude element of each mode is real
 and positive.</p>
 <hr />
-<p>step                    operation                                                                                                                                           implementation -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  mean removal            (q'=q-<code>\overline</code>{=tex}q)                                                                                                                          Temporal mean removed; saved as <code>SPOD_mean.npy</code></p>
-<p>Welch segmentation      (N_{<code>\mathrm{blk}</code>{=tex}}=<code>\lfloor</code>{=tex}(N_t-N_{<code>\mathrm{ovlp}</code>{=tex}})/(N_{<code>\mathrm{FFT}</code>{=tex}}-N_{<code>\mathrm{ovlp}</code>{=tex}})<code>\rfloor</code>{=tex})   <code>--nfft</code>, <code>--novlp</code></p>
-<p>window                  Hamming, Hann or rectangular                                                                                                                        <code>--window</code></p>
-<p>window correction       (a_w=N_{<code>\mathrm{FFT}</code>{=tex}}/<code>\sum</code>{=tex}w), or energy correction                                                                                <code>--window-correction</code></p>
-<p>Fourier transform       windowed real FFT of every block                                                                                                                    <code>scipy.fft.rfft</code></p>
-<p>CSD normalization       (1/(N_{<code>\mathrm{blk}</code>{=tex}}-<code>\mathrm{ddof}</code>{=tex}))                                                                                               <code>--ddof</code></p>
-<p>eigenproblem            method of snapshots at every frequency                                                                                                              (N_{<code>\mathrm{blk}</code>{=tex}}<code>\times</code>{=tex}N_{<code>\mathrm{blk}</code>{=tex}})
-                                                                                                                                                                              eigenproblem</p>
-<p>mode normalization      (<code>\Phi</code>{=tex}\^H W<code>\Phi</code>{=tex}=I)                                                                                                                   weighted orthonormal modes</p>
-<p>confidence bounds       chi-squared interval with (2N_{<code>\mathrm{blk}</code>{=tex}}) degrees of freedom                                                                           <code>--confidence</code></p>
+<p>step                    operation                                                                                       implementation</p>
+<hr />
+<p>mean removal            <span class="arithmatex">\(q'=q-\overline q\)</span>                                                                              Temporal mean removed; saved as
+                                                                                                                          <code>SPOD_mean.npy</code></p>
+<p>Welch segmentation      <span class="arithmatex">\(N_{\mathrm{blk}}=\lfloor(N_t-N_{\mathrm{ovlp}})/(N_{\mathrm{FFT}}-N_{\mathrm{ovlp}})\rfloor\)</span>   <code>--nfft</code>, <code>--novlp</code></p>
+<p>window                  Hamming, Hann or rectangular                                                                    <code>--window</code></p>
+<p>window correction       <span class="arithmatex">\(a_w=N_{\mathrm{FFT}}/\sum w\)</span>, or energy correction                                             <code>--window-correction</code></p>
+<p>Fourier transform       windowed real FFT of every block                                                                <code>scipy.fft.rfft</code></p>
+<p>CSD normalization       <span class="arithmatex">\(1/(N_{\mathrm{blk}}-\mathrm{ddof})\)</span>                                                            <code>--ddof</code></p>
+<p>eigenproblem            method of snapshots at every frequency                                                          <span class="arithmatex">\(N_{\mathrm{blk}}\times N_{\mathrm{blk}}\)</span>
+                                                                                                                          eigenproblem</p>
+<p>mode normalization      <span class="arithmatex">\(\Phi^H W\Phi=I\)</span>                                                                                weighted orthonormal modes</p>
+<p>confidence bounds       chi-squared interval with <span class="arithmatex">\(2N_{\mathrm{blk}}\)</span> degrees of freedom                                <code>--confidence</code></p>
 <hr />
 <p>For real-valued data, the energy at interior positive-frequency bins is
 doubled to account for the folded negative-frequency contribution. The
@@ -1219,15 +1240,18 @@ when <code>N_FFT</code> is even.</p>
 <h2 id="frequency-resolution-and-welch-parameters">Frequency resolution and Welch parameters</h2>
 <p>The sampling frequency, Nyquist frequency, block duration and frequency
 spacing are</p>
-<div class="arithmatex">\[ f_s=`\frac{1}{dt}`{=tex},`\qquad`{=tex}
-f\_{`\max`{=tex}}=`\frac{1}{2dt}`{=tex}, \]</div>
 <div class="arithmatex">\[
-T\_{`\mathrm{block}`{=tex}}=N\_{`\mathrm{FFT}`{=tex}}dt,`\qquad`{=tex}
-`\Delta `{=tex}f=`\frac{1}{N_{\mathrm{FFT}}dt}`{=tex}. \]</div>
+f_s=\frac{1}{dt},\qquad
+f_{\max}=\frac{1}{2dt},
+\]</div>
+<div class="arithmatex">\[
+T_{\mathrm{block}}=N_{\mathrm{FFT}}dt,\qquad
+\Delta f=\frac{1}{N_{\mathrm{FFT}}dt}.
+\]</div>
 <ul>
 <li><strong>Block length (<code>nfft</code>).</strong> A larger block gives finer frequency
     spacing but generally fewer Welch realizations. The default is the
-    largest power of two not exceeding approximately (N_t/16), with a
+    largest power of two not exceeding approximately <span class="arithmatex">\(N_t/16\)</span>, with a
     minimum starting value of 8 subject to the available record length
     and validity checks.</li>
 <li><strong>Overlap (<code>novlp</code>).</strong> The default is 50% overlap, <code>N_FFT/2</code>. The
@@ -1236,14 +1260,14 @@ T\_{`\mathrm{block}`{=tex}}=N\_{`\mathrm{FFT}`{=tex}}dt,`\qquad`{=tex}
 <li><strong>Window (<code>window</code>).</strong> <code>hamming</code> is the default; <code>hann</code> and <code>rect</code>
     are also supported. Windowing reduces spectral leakage.</li>
 <li><strong>Window correction.</strong> <code>amplitude</code> uses
-    (a_w=N_{<code>\mathrm{FFT}</code>{=tex}}/<code>\sum</code>{=tex}_jw_j), following the
-    cited SPOD formulation. <code>energy</code> uses
-    (a_w=<code>\sqrt{N_{\mathrm{FFT}}/\sum_jw_j^2}</code>{=tex}), an
-    energy-preserving alternative.</li>
+    <span class="arithmatex">\(a_w=N_{\mathrm{FFT}}/\sum_jw_j\)</span>, following the cited SPOD
+    formulation. <code>energy</code> uses
+    <span class="arithmatex">\(a_w=\sqrt{N_{\mathrm{FFT}}/\sum_jw_j^2}\)</span>, an energy-preserving
+    alternative.</li>
 <li><strong>CSD normalization (<code>ddof</code>).</strong> <code>1</code> (default) uses
-    (1/(N_{<code>\mathrm{blk}</code>{=tex}}-1)), as in the cited formulation. <code>0</code>
-    uses (1/N_{<code>\mathrm{blk}</code>{=tex}}), corresponding to the usual Welch
-    PSD normalization. The difference is particularly relevant when the
+    <span class="arithmatex">\(1/(N_{\mathrm{blk}}-1)\)</span>, as in the cited formulation. <code>0</code> uses
+    <span class="arithmatex">\(1/N_{\mathrm{blk}}\)</span>, corresponding to the usual Welch PSD
+    normalization. The difference is particularly relevant when the
     number of blocks is small.</li>
 <li><strong>Number of modes (<code>num_modes</code>).</strong> This sets the number of modes
     retained, saved and plotted at each frequency. It cannot exceed the
@@ -1263,9 +1287,11 @@ frequency spacing.</p>
 <h2 id="spatial-weighting">Spatial weighting</h2>
 <p>The weighted inner product uses a diagonal weight matrix (W). With
 constant grid spacing, each point receives the cell-area weight</p>
-<div class="arithmatex">\[ w_i=dx,dy. \]</div>
+<div class="arithmatex">\[
+w_i=dx\,dy.
+\]</div>
 <p>Use <code>--dx</code> and <code>--dy</code> to specify the grid spacing. The defaults are both
-1, giving the unweighted variance norm (W=I) up to a constant unit cell
+1, giving the unweighted variance norm <span class="arithmatex">\(W=I\)</span> up to a constant unit cell
 area.</p>
 <p>For nonuniform grids, supply a <code>.npy</code> weights array using <code>--weights</code>.
 It may be one-dimensional with <code>N</code> values, or two-dimensional with shape

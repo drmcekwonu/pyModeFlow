@@ -1290,59 +1290,80 @@ displayed modes.</p>
 data. At least two snapshots are required.</p>
 <h2 id="algorithm">Algorithm</h2>
 <p>Let the data matrix be</p>
-<p>[
-X=[x_0,x_1,<code>\ldots</code>{=tex},x_{N_t-1}]<code>\in</code>{=tex}<code>\mathbb{R}</code>{=tex}\^{N<code>\times</code>{=tex}N_t},
-]</p>
-<p>where (N=nx,ny). The implementation transposes the data internally so
+<div class="arithmatex">\[
+X=[x_0,x_1,\ldots,x_{N_t-1}]\in\mathbb{R}^{N\times N_t},
+\]</div>
+<p>where <span class="arithmatex">\(N=nx\,ny\)</span>. The implementation transposes the data internally so
 that each row represents one time snapshot.</p>
 <h3 id="1-temporal-mean-removal">1. Temporal mean removal</h3>
 <p>The temporal mean is calculated at each spatial point and subtracted:</p>
 <div class="arithmatex">\[
-`\overline `{=tex}x=`\frac{1}{N_t}`{=tex}`\sum`{=tex}\_{k=0}\^{N_t-1}x_k,
-`\qquad`{=tex} X'=X-`\overline `{=tex}x. \]</div>
+\overline x=\frac{1}{N_t}\sum_{k=0}^{N_t-1}x_k,
+\qquad
+X'=X-\overline x.
+\]</div>
 <p>The mean is stored separately as <code>POD_mean.npy</code>. If NaNs are present, a
 NaN-aware temporal mean is calculated. NaN values in the mean-subtracted
 fluctuations are then set to zero so that the correlation matrix and
 eigenproblem remain finite.</p>
 <h3 id="2-temporal-correlation-matrix">2. Temporal correlation matrix</h3>
 <p>The method of snapshots forms the temporal correlation matrix:</p>
-<div class="arithmatex">\[ C=X'\^T X'`\in`{=tex}`\mathbb{R}`{=tex}\^{N_t`\times `{=tex}N_t}. \]</div>
+<div class="arithmatex">\[
+C=X'^T X'\in\mathbb{R}^{N_t\times N_t}.
+\]</div>
 <p>The implementation accumulates this matrix in float64 using blocks of
 spatial grid points. This avoids constructing an additional full-size
 correlation product in one operation and reduces memory pressure when
 the spatial dimension is large.</p>
 <h3 id="3-eigenvalue-decomposition">3. Eigenvalue decomposition</h3>
 <p>The symmetric correlation matrix is diagonalized:</p>
-<div class="arithmatex">\[ C V=V`\Lambda`{=tex}, \]</div>
+<div class="arithmatex">\[
+C V=V\Lambda,
+\]</div>
 <p>where the eigenvalues are sorted in descending order and clipped to
 non-negative values. The singular values are</p>
-<div class="arithmatex">\[ s_i=`\sqrt{\lambda_i}`{=tex}. \]</div>
+<div class="arithmatex">\[
+s_i=\sqrt{\lambda_i}.
+\]</div>
 <p>Numerically negligible singular values are discarded using the
 implementation threshold</p>
-<div class="arithmatex">\[ s_i \&gt; 10\^{-3}s_1. \]</div>
+<div class="arithmatex">\[
+s_i &gt; 10^{-3}s_1.
+\]</div>
 <p>If all snapshots are identical, no nonzero fluctuation modes remain and
 the calculation stops with an error.</p>
 <h3 id="4-spatial-modes-and-temporal-coefficients">4. Spatial modes and temporal coefficients</h3>
 <p>The spatial modes are reconstructed from the temporal eigenvectors:</p>
-<div class="arithmatex">\[ `\phi`{=tex}\_i=`\frac{X'v_i}{s_i}`{=tex}. \]</div>
+<div class="arithmatex">\[
+\phi_i=\frac{X'v_i}{s_i}.
+\]</div>
 <p>The implementation stores the spatial modes as rows internally during
 calculation and writes them as columns in <code>POD_modes.npy</code>. The modes are
 orthonormal in the unweighted Euclidean inner product, subject to
 numerical precision.</p>
 <p>The temporal coefficients are</p>
-<div class="arithmatex">\[ a_i(t_k)=s_i v_i(k). \]</div>
+<div class="arithmatex">\[
+a_i(t_k)=s_i v_i(k).
+\]</div>
 <p>The reconstruction using the first (r) modes is</p>
-<div class="arithmatex">\[ X_r=`\overline `{=tex}x+`\Phi`{=tex}\_r A_r, \]</div>
-<p>where (<code>\Phi</code>{=tex}_r) contains the selected spatial modes and (A_r)
-contains their temporal coefficients.</p>
+<div class="arithmatex">\[
+X_r=\overline x+\Phi_r A_r,
+\]</div>
+<p>where <span class="arithmatex">\(\Phi_r\)</span> contains the selected spatial modes and <span class="arithmatex">\(A_r\)</span> contains
+their temporal coefficients.</p>
 <h3 id="5-energy-and-optimal-rank">5. Energy and optimal rank</h3>
 <p>The cumulative energy ratio is calculated from the POD eigenvalues:</p>
-<div class="arithmatex">\[ E(r)= `\frac{\sum_{i=1}^{r}\lambda_i}`{=tex}
-{`\sum`{=tex}\_{i=1}\^{K}`\lambda`{=tex}\_i}. \]</div>
-<p>The optimal rank is the smallest (r) satisfying the selected energy
+<div class="arithmatex">\[
+E(r)=
+\frac{\sum_{i=1}^{r}\lambda_i}
+{\sum_{i=1}^{K}\lambda_i}.
+\]</div>
+<p>The optimal rank is the smallest <span class="arithmatex">\(r\)</span> satisfying the selected energy
 target:</p>
-<div class="arithmatex">\[ r\_{`\mathrm{opt}`{=tex}}=
-`\min`{=tex}{r:E(r)`\geq `{=tex}E\_{`\mathrm{target}`{=tex}}}. \]</div>
+<div class="arithmatex">\[
+r_{\mathrm{opt}}=
+\min\{r:E(r)\geq E_{\mathrm{target}}\}.
+\]</div>
 <p>The default target is 0.99 (99% of the retained fluctuation energy). The
 number of modes plotted is controlled separately by <code>num_modes</code>.</p>
 <p>When saving results, the implementation stores at least the optimal-rank
@@ -1350,24 +1371,24 @@ number of modes and coefficients, even if fewer modes were requested for
 plotting. This allows the saved files to support a reconstruction at the
 selected energy rank.</p>
 <hr />
-<p>step                    formula                                                                             implementation</p>
+<p>step                    formula                                        implementation</p>
 <hr />
-<p>mean removal            (X'=X-<code>\overline</code>{=tex}x)                                                          NaN-aware mean; saved as
-                                                                                                              <code>POD_mean.npy</code></p>
-<p>correlation matrix      (C=X'\^T X')                                                                        Accumulated in float64
-                                                                                                              over spatial blocks</p>
-<p>eigenproblem            (CV=V<code>\Lambda</code>{=tex})                                                               <code>numpy.linalg.eigh</code></p>
-<p>singular values         (s_i=<code>\sqrt{\lambda_i}</code>{=tex})                                                      Descending order;
-                                                                                                              numerical rank threshold
-                                                                                                              (10\^{-3}s_1)</p>
-<p>spatial modes           (<code>\phi</code>{=tex}_i=X'v_i/s_i)                                                         Orthonormal spatial
-                                                                                                              modes</p>
-<p>coefficients            (a_i(t)=s_i v_i(t))                                                                 Saved as
-                                                                                                              <code>POD_coefficients.npy</code></p>
-<p>energy ratio            (E(r)=<code>\sum</code>{=tex}_{i=1}\^r<code>\lambda</code>{=tex}_i/<code>\sum</code>{=tex}_i<code>\lambda</code>{=tex}_i)   <code>--energy</code>, default
-                                                                                                              <code>0.99</code></p>
-<p>coefficient spectrum    Welch PSD of leading coefficients                                                   Hann window, spectrum
-                                                                                                              scaling</p>
+<p>mean removal            <span class="arithmatex">\(X'=X-\overline x\)</span>                             NaN-aware mean; saved as
+                                                                         <code>POD_mean.npy</code></p>
+<p>correlation matrix      <span class="arithmatex">\(C=X'^T X'\)</span>                                    Accumulated in float64
+                                                                         over spatial blocks</p>
+<p>eigenproblem            <span class="arithmatex">\(CV=V\Lambda\)</span>                                  <code>numpy.linalg.eigh</code></p>
+<p>singular values         <span class="arithmatex">\(s_i=\sqrt{\lambda_i}\)</span>                         Descending order;
+                                                                         numerical rank threshold
+                                                                         <span class="arithmatex">\(10^{-3}s_1\)</span></p>
+<p>spatial modes           <span class="arithmatex">\(\phi_i=X'v_i/s_i\)</span>                             Orthonormal spatial
+                                                                         modes</p>
+<p>coefficients            <span class="arithmatex">\(a_i(t)=s_i v_i(t)\)</span>                            Saved as
+                                                                         <code>POD_coefficients.npy</code></p>
+<p>energy ratio            <span class="arithmatex">\(E(r)=\sum_{i=1}^r\lambda_i/\sum_i\lambda_i\)</span>   <code>--energy</code>, default
+                                                                         <code>0.99</code></p>
+<p>coefficient spectrum    Welch PSD of leading coefficients              Hann window, spectrum
+                                                                         scaling</p>
 <hr />
 <h2 id="choosing-the-analysis-parameters">Choosing the analysis parameters</h2>
 <ul>
@@ -1572,9 +1593,8 @@ requested for plotting than the optimal rank, the larger requested
 number is saved. If fewer modes were requested, the optimal-rank number
 is still saved to support reconstruction at the energy target.</p>
 <p>The CSV column <code>s_norm (%)</code> is the normalized singular value
-(100s_i/<code>\sum</code>{=tex}_j s_j). The cumulative <code>energy_ratio</code> is
-calculated from the eigenvalues (s_i\^2), not from the normalized
-singular values.</p>
+<span class="arithmatex">\(100s_i/\sum_j s_j\)</span>. The cumulative <code>energy_ratio</code> is calculated from
+the eigenvalues <span class="arithmatex">\(s_i^2\)</span>, not from the normalized singular values.</p>
 <h2 id="python-api">Python API</h2>
 <p>The main class is <code>modeflow.snap_pod.SnapshotPOD</code>, exported from the
 package.</p>
@@ -1697,9 +1717,11 @@ print(output_path)
 <p>Optional arguments are <code>coeff_path</code>, <code>output</code>, <code>mean_path</code>, <code>use_mean</code>,
 <code>rank</code>, <code>chunk</code> and <code>progress</code>. The method returns the output path. It
 reconstructs</p>
-<div class="arithmatex">\[ X\_{`\mathrm{rec}`{=tex}}=`\overline `{=tex}x+`\Phi`{=tex}\_r A_r \]</div>
-<p>when <code>use_mean=True</code>, or the fluctuation field (<code>\Phi</code>{=tex}_r A_r)
-when <code>use_mean=False</code>. The result is written block by block to avoid
+<div class="arithmatex">\[
+X_{\mathrm{rec}}=\overline x+\Phi_r A_r
+\]</div>
+<p>when <code>use_mean=True</code>, or the fluctuation field <span class="arithmatex">\(\Phi_r A_r\)</span> when
+<code>use_mean=False</code>. The result is written block by block to avoid
 requiring the full reconstructed matrix in memory.</p>
 <h2 id="practical-checks-and-limitations">Practical checks and limitations</h2>
 <ul>
