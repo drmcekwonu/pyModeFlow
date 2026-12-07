@@ -1,6 +1,6 @@
 #!/usr/bin/python3
 
-"""pymodeflow - modal decompositions of time-resolved experimental/image data
+"""pymodeflow - modal decompositions of time-resolved experimental/schlieren image data
 
 Two command line tools and Python classes share one data convention
 (``[N, Nt]`` matrices, ``N = nx*ny``, stored in ``.npz``/``.mat`` files):
