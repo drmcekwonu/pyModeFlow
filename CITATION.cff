@@ -12,7 +12,7 @@ date-released: 2026-12-03
 license: MIT
 repository-code: "https://github.com/mcekwonu/pyModeFlow"
 url: "https://github.com/mcekwonu/pyModeFlow"
-doi: 10.5281/zenodo.24769536    
+doi: 10.5281/zenodo.24918127   
 keywords:
   - Experimental Fluid dynamics
   - PIV
