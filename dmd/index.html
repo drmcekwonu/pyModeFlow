@@ -1143,14 +1143,14 @@ eigenvalue close to zero.</p>
 and contain numeric data.</p>
 <h2 id="algorithm">Algorithm</h2>
 <p>Let the snapshot matrix be</p>
-<p>[
+<div class="arithmatex">\[
 X = [x_0, x_1, \ldots, x_{N_t-1}] \in \mathbb{R}^{N \times N_t}.
-]</p>
+\]</div>
 <p>The time-shifted matrices are</p>
-<p>[
+<div class="arithmatex">\[
 X_1 = X[:, :-1], \qquad X_2 = X[:, 1:],
-]</p>
-<p>so that (X_2 \approx A X_1), where (A) is the unknown linear evolution operator.</p>
+\]</div>
+<p>so that <span class="arithmatex">\(X_2 \approx A X_1\)</span>, where <span class="arithmatex">\(A\)</span> is the unknown linear evolution operator.</p>
 <table>
 <thead>
 <tr>
@@ -1162,89 +1162,89 @@ X_1 = X[:, :-1], \qquad X_2 = X[:, 1:],
 <tbody>
 <tr>
 <td>snapshot pairs</td>
-<td>(X_1=X[:, :-1]), (X_2=X[:,1:])</td>
+<td><span class="arithmatex">\(X_1=X[:, :-1]\)</span>, <span class="arithmatex">\(X_2=X[:,1:]\)</span></td>
 <td>Consecutive columns of the input matrix</td>
 </tr>
 <tr>
 <td>economy SVD</td>
-<td>(X_1=U S V^H)</td>
+<td><span class="arithmatex">\(X_1=U S V^H\)</span></td>
 <td><code>numpy.linalg.svd(..., full_matrices=False)</code></td>
 </tr>
 <tr>
 <td>truncation</td>
-<td>(r=\min(\mathrm{rank}(X_1),\text{rank}))</td>
+<td><span class="arithmatex">\(r=\min(\mathrm{rank}(X_1),\text{rank})\)</span></td>
 <td><code>--rank</code> / <code>rank</code>; numerical singular values below the implementation tolerance are discarded</td>
 </tr>
 <tr>
 <td>reduced operator</td>
-<td>(\widetilde A=U_r^H X_2 V_r S_r^{-1})</td>
-<td>Low-dimensional operator of size (r\times r)</td>
+<td><span class="arithmatex">\(\widetilde A=U_r^H X_2 V_r S_r^{-1}\)</span></td>
+<td>Low-dimensional operator of size <span class="arithmatex">\(r\times r\)</span></td>
 </tr>
 <tr>
 <td>eigendecomposition</td>
-<td>(\widetilde A W=W\Lambda)</td>
-<td>Eigenvalues (\lambda_j) and eigenvectors (W)</td>
+<td><span class="arithmatex">\(\widetilde A W=W\Lambda\)</span></td>
+<td>Eigenvalues <span class="arithmatex">\(\lambda_j\)</span> and eigenvectors <span class="arithmatex">\(W\)</span></td>
 </tr>
 <tr>
 <td>continuous-time spectrum</td>
-<td>(\omega_j=\log(\lambda_j)/\Delta t)</td>
+<td><span class="arithmatex">\(\omega_j=\log(\lambda_j)/\Delta t\)</span></td>
 <td><code>omega = log(lam) / dt</code></td>
 </tr>
 <tr>
 <td>DMD modes</td>
-<td>(\Phi=X_2V_rS_r^{-1}W)</td>
+<td><span class="arithmatex">\(\Phi=X_2V_rS_r^{-1}W\)</span></td>
 <td>Exact DMD (default)</td>
 </tr>
 <tr>
 <td>projected modes</td>
-<td>(\Phi=U_rW)</td>
+<td><span class="arithmatex">\(\Phi=U_rW\)</span></td>
 <td><code>--method projected</code></td>
 </tr>
 <tr>
 <td>amplitudes</td>
-<td>(b=\Phi^\dagger x_0)</td>
+<td><span class="arithmatex">\(b=\Phi^\dagger x_0\)</span></td>
 <td>Least-squares fit to the first snapshot</td>
 </tr>
 <tr>
 <td>time dynamics</td>
-<td>(b_j(t)=b_j e^{\omega_jt})</td>
+<td><span class="arithmatex">\(b_j(t)=b_j e^{\omega_jt}\)</span></td>
 <td><code>dynamics</code></td>
 </tr>
 <tr>
 <td>reconstruction</td>
-<td>(X_{\mathrm{DMD}}(t)=\Re[\Phi(b\odot e^{\omega t})])</td>
+<td><span class="arithmatex">\(X_{\mathrm{DMD}}(t)=\Re[\Phi(b\odot e^{\omega t})]\)</span></td>
 <td>Saved as <code>DMD_reconstructed.npy</code></td>
 </tr>
 </tbody>
 </table>
-<p>Here, (H) denotes the conjugate transpose and (\Phi^\dagger) is the least-squares
+<p>Here, <span class="arithmatex">\(H\)</span> denotes the conjugate transpose and <span class="arithmatex">\(\Phi^\dagger\)</span> is the least-squares
 (pseudo-inverse) solution used to determine the initial modal amplitudes.</p>
 <p>The continuous-time eigenvalue is</p>
-<p>[
+<div class="arithmatex">\[
 \omega_j = \sigma_j + i\,2\pi f_j,
-]</p>
+\]</div>
 <p>where</p>
-<p>[
+<div class="arithmatex">\[
 \sigma_j=\Re(\omega_j) \quad [\mathrm{s}^{-1}],
 \qquad
 f_j=\frac{\Im(\omega_j)}{2\pi} \quad [\mathrm{Hz}].
-]</p>
+\]</div>
 <p>A positive growth rate indicates a growing mode, a negative growth rate indicates a decaying mode,
 and a rate close to zero indicates a neutral mode. The discrete-time eigenvalue magnitude also
 provides a stability interpretation: values outside the unit circle grow, values inside decay, and
 values on the unit circle are neutral.</p>
 <p>Modes are sorted by the amplitude measure</p>
-<p>[
-A_j=|b_j|\,|\phi_j|_2.
-]</p>
+<div class="arithmatex">\[
+A_j=|b_j|\,\|\phi_j\|_2.
+\]</div>
 <p>The arbitrary complex phase of each mode is fixed so that its largest-magnitude spatial element is
 real and positive. Eigenvalues whose magnitude is below the implementation threshold are discarded.
 The implementation does not perform temporal mean subtraction.</p>
 <h2 id="exact-and-projected-dmd">Exact and projected DMD</h2>
 <ul>
-<li><strong>Exact DMD</strong> (default): computes (\Phi=X_2V_rS_r^{-1}W). This is the exact-DMD mode
+<li><strong>Exact DMD</strong> (default): computes <span class="arithmatex">\(\Phi=X_2V_rS_r^{-1}W\)</span>. This is the exact-DMD mode
   construction used in the implementation.</li>
-<li><strong>Projected DMD</strong>: computes (\Phi=U_rW), projecting the modes onto the truncated POD subspace.</li>
+<li><strong>Projected DMD</strong>: computes <span class="arithmatex">\(\Phi=U_rW\)</span>, projecting the modes onto the truncated POD subspace.</li>
 </ul>
 <p>Both methods use the same reduced eigendecomposition and modal-amplitude least-squares fit. Choose
 the method based on the analysis objective and report the choice when presenting results.</p>
@@ -1267,7 +1267,7 @@ the method based on the analysis objective and report the choice when presenting
 <li><strong>Figure resolution (<code>dpi</code>).</strong> Applies to figures written by the <code>save</code> command; default is 300.</li>
 <li><strong>Progress display.</strong> Progress bars can be disabled with <code>--no-progress</code>.</li>
 </ul>
-<p>The time vector is (t_k=k\Delta t), including predicted time instances when <code>predict</code> is nonzero.</p>
+<p>The time vector is <span class="arithmatex">\(t_k=k\Delta t\)</span>, including predicted time instances when <code>predict</code> is nonzero.</p>
 <h2 id="commands-and-outputs">Commands and outputs</h2>
 <table>
 <thead>
@@ -1348,15 +1348,15 @@ the original input file.</p>
 </tr>
 <tr>
 <td><code>-r</code>, <code>--top</code></td>
-<td>Use the leading (K) modes in amplitude-sorted order</td>
+<td>Use the leading <span class="arithmatex">\(K\)</span> modes in amplitude-sorted order</td>
 </tr>
 <tr>
 <td><code>--fmin</code></td>
-<td>Retain modes with absolute frequency (\geq) this value [Hz]</td>
+<td>Retain modes with absolute frequency <span class="arithmatex">\(\geq\)</span> this value [Hz]</td>
 </tr>
 <tr>
 <td><code>--fmax</code></td>
-<td>Retain modes with absolute frequency (\leq) this value [Hz]</td>
+<td>Retain modes with absolute frequency <span class="arithmatex">\(\leq\)</span> this value [Hz]</td>
 </tr>
 <tr>
 <td><code>--part all</code></td>
@@ -1438,11 +1438,11 @@ filename identifying the number of selected modes and, when applicable, the pred
 </tr>
 <tr>
 <td><code>DMD_eigs.png</code></td>
-<td>Discrete eigenvalues in the complex (\lambda)-plane, including the unit circle</td>
+<td>Discrete eigenvalues in the complex <span class="arithmatex">\(\lambda\)</span>-plane, including the unit circle</td>
 </tr>
 <tr>
 <td><code>DMD_omega.png</code></td>
-<td>Growth rate versus frequency in the continuous-time (\omega)-plane</td>
+<td>Growth rate versus frequency in the continuous-time <span class="arithmatex">\(\omega\)</span>-plane</td>
 </tr>
 <tr>
 <td><code>DMD_spectrum.png</code></td>
@@ -1732,6 +1732,10 @@ inconsistent grid dimensions and zero-valued data.</p>
     
     
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
     
   </body>

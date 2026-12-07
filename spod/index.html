@@ -1154,30 +1154,30 @@ segmentation parameters have been resolved.</p>
 <p>[ Q = [q_0,q_1,<code>\ldots</code>{=tex},q_{N_t-1}]
 <code>\in</code>{=tex}<code>\mathbb{R}</code>{=tex}\^{N<code>\times</code>{=tex}N_t}. ]</p>
 <p>The temporal mean is removed at each spatial point:</p>
-<p>[ q'<em>k = q_k-<code>\overline</code>{=tex}q,<code>\qquad</code>{=tex}
-<code>\overline</code>{=tex}q=<code>\frac{1}{N_t}</code>{=tex}<code>\sum</code>{=tex}</em>{k=0}\^{N_t-1}q_k.
-]</p>
+<div class="arithmatex">\[ q'*k = q_k-`\overline `{=tex}q,`\qquad`{=tex}
+`\overline `{=tex}q=`\frac{1}{N_t}`{=tex}`\sum`{=tex}*{k=0}\^{N_t-1}q_k.
+\]</div>
 <p>The fluctuation snapshots are divided into overlapping Welch blocks. For
 block length (N_{<code>\mathrm{FFT}</code>{=tex}}) and overlap
 (N_{<code>\mathrm{ovlp}</code>{=tex}}), the block step is</p>
-<p>[
-N_{<code>\mathrm{step}</code>{=tex}}=N_{<code>\mathrm{FFT}</code>{=tex}}-N_{<code>\mathrm{ovlp}</code>{=tex}},
-]</p>
+<div class="arithmatex">\[
+N\_{`\mathrm{step}`{=tex}}=N\_{`\mathrm{FFT}`{=tex}}-N\_{`\mathrm{ovlp}`{=tex}},
+\]</div>
 <p>and the number of complete blocks is</p>
-<p>[ N_{<code>\mathrm{blk}</code>{=tex}}= <code>\left</code>{=tex}<code>\lfloor</code>{=tex}
-<code>\frac{N_t-N_{\mathrm{ovlp}}}</code>{=tex}
-{N_{<code>\mathrm{FFT}</code>{=tex}}-N_{<code>\mathrm{ovlp}</code>{=tex}}}
-<code>\right</code>{=tex}<code>\rfloor</code>{=tex}. ]</p>
+<div class="arithmatex">\[ N\_{`\mathrm{blk}`{=tex}}= `\left`{=tex}`\lfloor`{=tex}
+`\frac{N_t-N_{\mathrm{ovlp}}}`{=tex}
+{N\_{`\mathrm{FFT}`{=tex}}-N\_{`\mathrm{ovlp}`{=tex}}}
+`\right`{=tex}`\rfloor`{=tex}. \]</div>
 <p>For a block (k), a selected window (w_j) is applied before the discrete
 Fourier transform:</p>
-<p>[ <code>\widehat</code>{=tex}q\^{(k)}(f_m)= <code>\frac{a_w}{N_{\mathrm{FFT}}}</code>{=tex}
-<code>\sum</code>{=tex}<em>{j=0}\^{N</em>{<code>\mathrm{FFT}</code>{=tex}}-1} w_j
-q'<em>{kN</em>{<code>\mathrm{step}</code>{=tex}}+j}
-e\^{-i2<code>\pi</code>{=tex}jm/N_{<code>\mathrm{FFT}</code>{=tex}}}. ]</p>
+<div class="arithmatex">\[ `\widehat `{=tex}q\^{(k)}(f_m)= `\frac{a_w}{N_{\mathrm{FFT}}}`{=tex}
+`\sum`{=tex}*{j=0}\^{N*{`\mathrm{FFT}`{=tex}}-1} w_j
+q'*{kN*{`\mathrm{step}`{=tex}}+j}
+e\^{-i2`\pi `{=tex}jm/N\_{`\mathrm{FFT}`{=tex}}}. \]</div>
 <p>The frequency bins are</p>
-<p>[ f_m=<code>\frac{m}{N_{\mathrm{FFT}}\,dt}</code>{=tex}, <code>\qquad</code>{=tex}
-m=0,<code>\ldots</code>{=tex},<code>\left</code>{=tex}<code>\lfloor</code>{=tex}<code>\frac{N_{\mathrm{FFT}}}{2}</code>{=tex}<code>\right</code>{=tex}<code>\rfloor</code>{=tex}.
-]</p>
+<div class="arithmatex">\[ f_m=`\frac{m}{N_{\mathrm{FFT}}\,dt}`{=tex}, `\qquad`{=tex}
+m=0,`\ldots`{=tex},`\left`{=tex}`\lfloor`{=tex}`\frac{N_{\mathrm{FFT}}}{2}`{=tex}`\right`{=tex}`\rfloor`{=tex}.
+\]</div>
 <p>For real-valued input, the implementation uses the real FFT and retains
 the non-negative frequencies.</p>
 <p>At each frequency, the Fourier realizations form a matrix</p>
@@ -1186,16 +1186,16 @@ the non-negative frequencies.</p>
 <code>\in</code>{=tex}<code>\mathbb{C}</code>{=tex}\^{N<code>\times</code>{=tex}N_{<code>\mathrm{blk}</code>{=tex}}}.
 ]</p>
 <p>The weighted sample CSD is</p>
-<p>[ <code>\widehat</code>{=tex}C(f)= <code>\frac{\widehat Q(f)\widehat Q(f)^H_W}</code>{=tex}
-{N_{<code>\mathrm{blk}</code>{=tex}}-<code>\mathrm{ddof}</code>{=tex}}, ]</p>
+<div class="arithmatex">\[ `\widehat `{=tex}C(f)= `\frac{\widehat Q(f)\widehat Q(f)^H_W}`{=tex}
+{N\_{`\mathrm{blk}`{=tex}}-`\mathrm{ddof}`{=tex}}, \]</div>
 <p>where the implementation applies the diagonal spatial weights (W) in the
 inner product. It solves the smaller method-of-snapshots eigenproblem:</p>
-<p>[ <code>\frac{1}{N_{\mathrm{blk}}-\mathrm{ddof}}</code>{=tex}
-<code>\widehat</code>{=tex}Q(f)\^H W<code>\widehat</code>{=tex}Q(f),<code>\Psi</code>{=tex}(f) =
-<code>\Psi</code>{=tex}(f)<code>\Lambda</code>{=tex}(f). ]</p>
+<div class="arithmatex">\[ `\frac{1}{N_{\mathrm{blk}}-\mathrm{ddof}}`{=tex}
+`\widehat `{=tex}Q(f)\^H W`\widehat `{=tex}Q(f),`\Psi`{=tex}(f) =
+`\Psi`{=tex}(f)`\Lambda`{=tex}(f). \]</div>
 <p>The spatial modes are obtained from the Fourier realizations and
 eigenvectors, then normalized so that</p>
-<p>[ <code>\Phi</code>{=tex}(f)\^H W<code>\Phi</code>{=tex}(f)=I. ]</p>
+<div class="arithmatex">\[ `\Phi`{=tex}(f)\^H W`\Phi`{=tex}(f)=I. \]</div>
 <p>The modes are defined up to a complex phase. The implementation fixes
 this phase so that the largest-magnitude element of each mode is real
 and positive.</p>
@@ -1219,11 +1219,11 @@ when <code>N_FFT</code> is even.</p>
 <h2 id="frequency-resolution-and-welch-parameters">Frequency resolution and Welch parameters</h2>
 <p>The sampling frequency, Nyquist frequency, block duration and frequency
 spacing are</p>
-<p>[ f_s=<code>\frac{1}{dt}</code>{=tex},<code>\qquad</code>{=tex}
-f_{<code>\max</code>{=tex}}=<code>\frac{1}{2dt}</code>{=tex}, ]</p>
-<p>[
-T_{<code>\mathrm{block}</code>{=tex}}=N_{<code>\mathrm{FFT}</code>{=tex}}dt,<code>\qquad</code>{=tex}
-<code>\Delta</code>{=tex}f=<code>\frac{1}{N_{\mathrm{FFT}}dt}</code>{=tex}. ]</p>
+<div class="arithmatex">\[ f_s=`\frac{1}{dt}`{=tex},`\qquad`{=tex}
+f\_{`\max`{=tex}}=`\frac{1}{2dt}`{=tex}, \]</div>
+<div class="arithmatex">\[
+T\_{`\mathrm{block}`{=tex}}=N\_{`\mathrm{FFT}`{=tex}}dt,`\qquad`{=tex}
+`\Delta `{=tex}f=`\frac{1}{N_{\mathrm{FFT}}dt}`{=tex}. \]</div>
 <ul>
 <li><strong>Block length (<code>nfft</code>).</strong> A larger block gives finer frequency
     spacing but generally fewer Welch realizations. The default is the
@@ -1263,7 +1263,7 @@ frequency spacing.</p>
 <h2 id="spatial-weighting">Spatial weighting</h2>
 <p>The weighted inner product uses a diagonal weight matrix (W). With
 constant grid spacing, each point receives the cell-area weight</p>
-<p>[ w_i=dx,dy. ]</p>
+<div class="arithmatex">\[ w_i=dx,dy. \]</div>
 <p>Use <code>--dx</code> and <code>--dy</code> to specify the grid spacing. The defaults are both
 1, giving the unweighted variance norm (W=I) up to a constant unit cell
 area.</p>
@@ -1640,6 +1640,10 @@ least two complete Welch blocks.</p>
     
     
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
     
   </body>

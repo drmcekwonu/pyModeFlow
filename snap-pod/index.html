@@ -1297,52 +1297,52 @@ X=[x_0,x_1,<code>\ldots</code>{=tex},x_{N_t-1}]<code>\in</code>{=tex}<code>\math
 that each row represents one time snapshot.</p>
 <h3 id="1-temporal-mean-removal">1. Temporal mean removal</h3>
 <p>The temporal mean is calculated at each spatial point and subtracted:</p>
-<p>[
-<code>\overline</code>{=tex}x=<code>\frac{1}{N_t}</code>{=tex}<code>\sum</code>{=tex}_{k=0}\^{N_t-1}x_k,
-<code>\qquad</code>{=tex} X'=X-<code>\overline</code>{=tex}x. ]</p>
+<div class="arithmatex">\[
+`\overline `{=tex}x=`\frac{1}{N_t}`{=tex}`\sum`{=tex}\_{k=0}\^{N_t-1}x_k,
+`\qquad`{=tex} X'=X-`\overline `{=tex}x. \]</div>
 <p>The mean is stored separately as <code>POD_mean.npy</code>. If NaNs are present, a
 NaN-aware temporal mean is calculated. NaN values in the mean-subtracted
 fluctuations are then set to zero so that the correlation matrix and
 eigenproblem remain finite.</p>
 <h3 id="2-temporal-correlation-matrix">2. Temporal correlation matrix</h3>
 <p>The method of snapshots forms the temporal correlation matrix:</p>
-<p>[ C=X'\^T X'<code>\in</code>{=tex}<code>\mathbb{R}</code>{=tex}\^{N_t<code>\times</code>{=tex}N_t}. ]</p>
+<div class="arithmatex">\[ C=X'\^T X'`\in`{=tex}`\mathbb{R}`{=tex}\^{N_t`\times `{=tex}N_t}. \]</div>
 <p>The implementation accumulates this matrix in float64 using blocks of
 spatial grid points. This avoids constructing an additional full-size
 correlation product in one operation and reduces memory pressure when
 the spatial dimension is large.</p>
 <h3 id="3-eigenvalue-decomposition">3. Eigenvalue decomposition</h3>
 <p>The symmetric correlation matrix is diagonalized:</p>
-<p>[ C V=V<code>\Lambda</code>{=tex}, ]</p>
+<div class="arithmatex">\[ C V=V`\Lambda`{=tex}, \]</div>
 <p>where the eigenvalues are sorted in descending order and clipped to
 non-negative values. The singular values are</p>
-<p>[ s_i=<code>\sqrt{\lambda_i}</code>{=tex}. ]</p>
+<div class="arithmatex">\[ s_i=`\sqrt{\lambda_i}`{=tex}. \]</div>
 <p>Numerically negligible singular values are discarded using the
 implementation threshold</p>
-<p>[ s_i &gt; 10\^{-3}s_1. ]</p>
+<div class="arithmatex">\[ s_i \&gt; 10\^{-3}s_1. \]</div>
 <p>If all snapshots are identical, no nonzero fluctuation modes remain and
 the calculation stops with an error.</p>
 <h3 id="4-spatial-modes-and-temporal-coefficients">4. Spatial modes and temporal coefficients</h3>
 <p>The spatial modes are reconstructed from the temporal eigenvectors:</p>
-<p>[ <code>\phi</code>{=tex}_i=<code>\frac{X'v_i}{s_i}</code>{=tex}. ]</p>
+<div class="arithmatex">\[ `\phi`{=tex}\_i=`\frac{X'v_i}{s_i}`{=tex}. \]</div>
 <p>The implementation stores the spatial modes as rows internally during
 calculation and writes them as columns in <code>POD_modes.npy</code>. The modes are
 orthonormal in the unweighted Euclidean inner product, subject to
 numerical precision.</p>
 <p>The temporal coefficients are</p>
-<p>[ a_i(t_k)=s_i v_i(k). ]</p>
+<div class="arithmatex">\[ a_i(t_k)=s_i v_i(k). \]</div>
 <p>The reconstruction using the first (r) modes is</p>
-<p>[ X_r=<code>\overline</code>{=tex}x+<code>\Phi</code>{=tex}_r A_r, ]</p>
+<div class="arithmatex">\[ X_r=`\overline `{=tex}x+`\Phi`{=tex}\_r A_r, \]</div>
 <p>where (<code>\Phi</code>{=tex}_r) contains the selected spatial modes and (A_r)
 contains their temporal coefficients.</p>
 <h3 id="5-energy-and-optimal-rank">5. Energy and optimal rank</h3>
 <p>The cumulative energy ratio is calculated from the POD eigenvalues:</p>
-<p>[ E(r)= <code>\frac{\sum_{i=1}^{r}\lambda_i}</code>{=tex}
-{<code>\sum</code>{=tex}_{i=1}\^{K}<code>\lambda</code>{=tex}_i}. ]</p>
+<div class="arithmatex">\[ E(r)= `\frac{\sum_{i=1}^{r}\lambda_i}`{=tex}
+{`\sum`{=tex}\_{i=1}\^{K}`\lambda`{=tex}\_i}. \]</div>
 <p>The optimal rank is the smallest (r) satisfying the selected energy
 target:</p>
-<p>[ r_{<code>\mathrm{opt}</code>{=tex}}=
-<code>\min</code>{=tex}{r:E(r)<code>\geq</code>{=tex}E_{<code>\mathrm{target}</code>{=tex}}}. ]</p>
+<div class="arithmatex">\[ r\_{`\mathrm{opt}`{=tex}}=
+`\min`{=tex}{r:E(r)`\geq `{=tex}E\_{`\mathrm{target}`{=tex}}}. \]</div>
 <p>The default target is 0.99 (99% of the retained fluctuation energy). The
 number of modes plotted is controlled separately by <code>num_modes</code>.</p>
 <p>When saving results, the implementation stores at least the optimal-rank
@@ -1697,7 +1697,7 @@ print(output_path)
 <p>Optional arguments are <code>coeff_path</code>, <code>output</code>, <code>mean_path</code>, <code>use_mean</code>,
 <code>rank</code>, <code>chunk</code> and <code>progress</code>. The method returns the output path. It
 reconstructs</p>
-<p>[ X_{<code>\mathrm{rec}</code>{=tex}}=<code>\overline</code>{=tex}x+<code>\Phi</code>{=tex}_r A_r ]</p>
+<div class="arithmatex">\[ X\_{`\mathrm{rec}`{=tex}}=`\overline `{=tex}x+`\Phi`{=tex}\_r A_r \]</div>
 <p>when <code>use_mean=True</code>, or the fluctuation field (<code>\Phi</code>{=tex}_r A_r)
 when <code>use_mean=False</code>. The result is written block by block to avoid
 requiring the full reconstructed matrix in memory.</p>
@@ -1798,6 +1798,10 @@ and reports an error if all snapshots are identical after mean removal.</p>
     
     
       <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
     
   </body>
