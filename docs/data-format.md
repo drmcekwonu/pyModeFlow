@@ -19,7 +19,7 @@ Each component is a matrix `X` of shape **`[N, Nt]`**:
 - rows: `N = nx * ny` flattened grid points
 - columns: `Nt` time snapshots, `dt` seconds apart (the tools need the time step: `-t/--dt`)
 
-```python
+``` python
 # U_field has shape (nx, ny, nt)
 X = U_field.reshape(nx * ny, nt)                  # C order (default of spod, snap_pod and dmd)
 X = U_field.reshape(nx * ny, nt, order="F")       # F order (MATLAB U(:)); use --order F
@@ -27,10 +27,11 @@ np.savez("piv_data.npz", U=X, dim=[nx, ny])
 ```
 or for images:
 
-```python
+``` python
 # Vmag_field has shape (nx, ny, nt)                 # pixels of image (2D) in time
 X = Vmag_field.reshape(nx * ny, nt)                 
 np.savez("pixel_data.npz", Vmag=X, dim=[nx, ny])
+```
 
 
 ## Flatten order
