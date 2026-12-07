@@ -550,6 +550,39 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#flatten-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Flatten order
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#missing-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Missing values
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#output-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output layout
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -795,6 +828,39 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#flatten-order" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Flatten order
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#missing-values" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Missing values
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#output-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output layout
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -853,23 +919,16 @@ np.savez(&quot;piv_data.npz&quot;, U=X, dim=[nx, ny])
 <pre><code class="language-python"># Vmag_field has shape (nx, ny, nt)                 # pixels of image (2D) in time
 X = Vmag_field.reshape(nx * ny, nt)                 
 np.savez(&quot;pixel_data.npz&quot;, Vmag=X, dim=[nx, ny])
-
-
-## Flatten order
-
-`--order C` (row-major, NumPy `reshape(-1)`) or `--order F` (column-major, MATLAB `U(:)`) says how each
-`[nx, ny]` field was flattened into a column. **It only affects how modes are folded back into 2D
-images**, never the POD/SPOD numbers. If mode images look scrambled, try the other order.
-`snap-pod`, `dmd` and `spod` defaults to `C`.
-
-## Missing values
-
-NaNs (masked regions) are replaced by zero after the temporal mean has been removed, with a warning.
-
-## Output layout
-
-``` text
-&lt;output-dir&gt;/&lt;input-file-stem&gt;_&lt;YYYYMMDD&gt;/&lt;component&gt;/
+</code></pre>
+<h2 id="flatten-order">Flatten order</h2>
+<p><code>--order C</code> (row-major, NumPy <code>reshape(-1)</code>) or <code>--order F</code> (column-major, MATLAB <code>U(:)</code>) says how each
+<code>[nx, ny]</code> field was flattened into a column. <strong>It only affects how modes are folded back into 2D
+images</strong>, never the POD/SPOD numbers. If mode images look scrambled, try the other order.
+<code>snap-pod</code>, <code>dmd</code> and <code>spod</code> defaults to <code>C</code>.</p>
+<h2 id="missing-values">Missing values</h2>
+<p>NaNs (masked regions) are replaced by zero after the temporal mean has been removed, with a warning.</p>
+<h2 id="output-layout">Output layout</h2>
+<pre><code class="language-text">&lt;output-dir&gt;/&lt;input-file-stem&gt;_&lt;YYYYMMDD&gt;/&lt;component&gt;/
 </code></pre>
 <p>The folder is created only after the data have been read and the computation has succeeded.</p>
 
