@@ -11,6 +11,20 @@ theme:
    - navigation.secitions
    - navigation.top
    - search.highlight
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: amber
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+
+    - scheme: slate
+      primary: indigo
+      accent: amber
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
  
 nav:
   - Home: index.md
