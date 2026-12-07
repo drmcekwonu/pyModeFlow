@@ -46,7 +46,7 @@ NaNs (masked regions) are replaced by zero after the temporal mean has been remo
 
 ## Output layout
 
-```text
+``` text
 <output-dir>/<input-file-stem>_<YYYYMMDD>/<component>/
 ```
 
