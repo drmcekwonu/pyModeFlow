@@ -7,6 +7,8 @@ All notable changes to this project are documented here. The format follows
 
 ## [0.1.3] - 2026-12-07
 
+# pyModeFlow v0.1.3 - Current release
+
 ### Added
 - Added comprehensive DMD test coverage in `tests/test_dmd.py`.
 - Added tests for DMD eigenvalue and frequency recovery.
