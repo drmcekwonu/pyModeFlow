@@ -1,0 +1,1550 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Snapshot POD, spectral POD and Dynamic Mode Decomposition (DMD) of time-resolved experimental and schlieren image data">
+      
+      
+        <meta name="author" content="Ekwonu Michael Chukwuemeka">
+      
+      
+      
+        <link rel="prev" href="../spod/">
+      
+      
+        <link rel="next" href="../api/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>dmd (DMD) - pyModeFlow</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#dmd-dynamic-mode-decomposition" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="pyModeFlow" class="md-header__button md-logo" aria-label="pyModeFlow" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            pyModeFlow
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              dmd (DMD)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/drmcekwonu/pyModeFlow" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="pyModeFlow" class="md-nav__button md-logo" aria-label="pyModeFlow" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    pyModeFlow
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/drmcekwonu/pyModeFlow" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-format/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../snap-pod/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    snap-pod (snapshot POD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../spod/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    spod (spectral POD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    dmd (DMD)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    dmd (DMD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#input-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Input data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#algorithm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Algorithm
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exact-and-projected-dmd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exact and projected DMD
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#choosing-the-analysis-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing the analysis parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#commands-and-outputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commands and outputs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Commands and outputs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-save-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Save results
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-preview-without-saving" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Preview without saving
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-reconstruct-from-saved-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Reconstruct from saved results
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reconstruction-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reconstruction selection
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#output-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output files
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python API
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Python API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#constructor-arguments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constructor arguments
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#useful-model-attributes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Useful model attributes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reconstructing-through-the-python-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reconstructing through the Python API
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#practical-checks-and-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Practical checks and limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../citing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Citing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../releasing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Releasing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#input-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Input data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#algorithm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Algorithm
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#exact-and-projected-dmd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Exact and projected DMD
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#choosing-the-analysis-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing the analysis parameters
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#commands-and-outputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Commands and outputs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Commands and outputs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-save-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Save results
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-preview-without-saving" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Preview without saving
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-reconstruct-from-saved-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Reconstruct from saved results
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reconstruction-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reconstruction selection
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#output-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Output files
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#python-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Python API
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Python API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#constructor-arguments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constructor arguments
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#useful-model-attributes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Useful model attributes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reconstructing-through-the-python-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reconstructing through the Python API
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#practical-checks-and-limitations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Practical checks and limitations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="dmd-dynamic-mode-decomposition">dmd: Dynamic Mode Decomposition</h1>
+<p>Implements <strong>Dynamic Mode Decomposition (DMD)</strong> for time-resolved experimental velocity-field and
+qualitative image data. The implementation provides exact DMD by default and projected DMD as an
+alternative. It computes spatial modes, time dynamics, eigenvalues, growth/decay rates, frequencies
+and data reconstructions.</p>
+<p>The implementation follows the exact-DMD formulation described by Tu et al. (2014), with the
+projected modes of Schmid (2010) available through <code>--method projected</code>.</p>
+<h2 id="input-data">Input data</h2>
+<p>DMD reads a <code>.npz</code> or <code>.mat</code> file containing one or more velocity components:</p>
+<ul>
+<li><code>U</code>, <code>V</code>, <code>W</code> and/or <code>Vmag</code>: numerical matrices with shape <code>[N, Nt]</code>.</li>
+<li><code>dim</code> (optional): spatial grid dimensions <code>[nx, ny]</code>, where <code>N = nx * ny</code>.</li>
+</ul>
+<p>Here, <code>N</code> is the number of flattened spatial grid points and <code>Nt</code> is the number of time instances.
+Each column <code>X[:, k]</code> is one spatial snapshot. At least three time instances are required.</p>
+<p>The input matrix must therefore be arranged as:</p>
+<pre><code class="language-text">X.shape = (N, Nt)
+          |   |
+          |   +-- time instances (columns)
+          +------ flattened spatial grid points (rows)
+</code></pre>
+<p>Each spatial field is flattened in NumPy C order (row-major) by default. For data flattened in
+MATLAB column-major order, use <code>--order F</code>. The grid dimensions and flattening order are used to
+reshape modes into two-dimensional images. If no grid dimensions are available, modes are plotted
+as one-dimensional spatial profiles.</p>
+<p>The data is analysed as supplied; <strong>DMD does not remove the temporal mean</strong>. A steady or background
+component may consequently appear as a mode with an eigenvalue close to one and a continuous-time
+eigenvalue close to zero.</p>
+<p>Supported input extensions are <code>.npz</code> and <code>.mat</code>. The selected component must be present in the file
+and contain numeric data.</p>
+<h2 id="algorithm">Algorithm</h2>
+<p>Let the snapshot matrix be</p>
+<p>[
+X = [x_0, x_1, \ldots, x_{N_t-1}] \in \mathbb{R}^{N \times N_t}.
+]</p>
+<p>The time-shifted matrices are</p>
+<p>[
+X_1 = X[:, :-1], \qquad X_2 = X[:, 1:],
+]</p>
+<p>so that (X_2 \approx A X_1), where (A) is the unknown linear evolution operator.</p>
+<table>
+<thead>
+<tr>
+<th>step</th>
+<th>formula</th>
+<th>in <code>dmd</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>snapshot pairs</td>
+<td>(X_1=X[:, :-1]), (X_2=X[:,1:])</td>
+<td>Consecutive columns of the input matrix</td>
+</tr>
+<tr>
+<td>economy SVD</td>
+<td>(X_1=U S V^H)</td>
+<td><code>numpy.linalg.svd(..., full_matrices=False)</code></td>
+</tr>
+<tr>
+<td>truncation</td>
+<td>(r=\min(\mathrm{rank}(X_1),\text{rank}))</td>
+<td><code>--rank</code> / <code>rank</code>; numerical singular values below the implementation tolerance are discarded</td>
+</tr>
+<tr>
+<td>reduced operator</td>
+<td>(\widetilde A=U_r^H X_2 V_r S_r^{-1})</td>
+<td>Low-dimensional operator of size (r\times r)</td>
+</tr>
+<tr>
+<td>eigendecomposition</td>
+<td>(\widetilde A W=W\Lambda)</td>
+<td>Eigenvalues (\lambda_j) and eigenvectors (W)</td>
+</tr>
+<tr>
+<td>continuous-time spectrum</td>
+<td>(\omega_j=\log(\lambda_j)/\Delta t)</td>
+<td><code>omega = log(lam) / dt</code></td>
+</tr>
+<tr>
+<td>DMD modes</td>
+<td>(\Phi=X_2V_rS_r^{-1}W)</td>
+<td>Exact DMD (default)</td>
+</tr>
+<tr>
+<td>projected modes</td>
+<td>(\Phi=U_rW)</td>
+<td><code>--method projected</code></td>
+</tr>
+<tr>
+<td>amplitudes</td>
+<td>(b=\Phi^\dagger x_0)</td>
+<td>Least-squares fit to the first snapshot</td>
+</tr>
+<tr>
+<td>time dynamics</td>
+<td>(b_j(t)=b_j e^{\omega_jt})</td>
+<td><code>dynamics</code></td>
+</tr>
+<tr>
+<td>reconstruction</td>
+<td>(X_{\mathrm{DMD}}(t)=\Re[\Phi(b\odot e^{\omega t})])</td>
+<td>Saved as <code>DMD_reconstructed.npy</code></td>
+</tr>
+</tbody>
+</table>
+<p>Here, (H) denotes the conjugate transpose and (\Phi^\dagger) is the least-squares
+(pseudo-inverse) solution used to determine the initial modal amplitudes.</p>
+<p>The continuous-time eigenvalue is</p>
+<p>[
+\omega_j = \sigma_j + i\,2\pi f_j,
+]</p>
+<p>where</p>
+<p>[
+\sigma_j=\Re(\omega_j) \quad [\mathrm{s}^{-1}],
+\qquad
+f_j=\frac{\Im(\omega_j)}{2\pi} \quad [\mathrm{Hz}].
+]</p>
+<p>A positive growth rate indicates a growing mode, a negative growth rate indicates a decaying mode,
+and a rate close to zero indicates a neutral mode. The discrete-time eigenvalue magnitude also
+provides a stability interpretation: values outside the unit circle grow, values inside decay, and
+values on the unit circle are neutral.</p>
+<p>Modes are sorted by the amplitude measure</p>
+<p>[
+A_j=|b_j|\,|\phi_j|_2.
+]</p>
+<p>The arbitrary complex phase of each mode is fixed so that its largest-magnitude spatial element is
+real and positive. Eigenvalues whose magnitude is below the implementation threshold are discarded.
+The implementation does not perform temporal mean subtraction.</p>
+<h2 id="exact-and-projected-dmd">Exact and projected DMD</h2>
+<ul>
+<li><strong>Exact DMD</strong> (default): computes (\Phi=X_2V_rS_r^{-1}W). This is the exact-DMD mode
+  construction used in the implementation.</li>
+<li><strong>Projected DMD</strong>: computes (\Phi=U_rW), projecting the modes onto the truncated POD subspace.</li>
+</ul>
+<p>Both methods use the same reduced eigendecomposition and modal-amplitude least-squares fit. Choose
+the method based on the analysis objective and report the choice when presenting results.</p>
+<h2 id="choosing-the-analysis-parameters">Choosing the analysis parameters</h2>
+<ul>
+<li><strong>Time step (<code>dt</code>).</strong> Supply the time between consecutive snapshots in seconds. It must be
+  positive. Frequencies and growth rates are calculated from this value.</li>
+<li><strong>Truncation rank (<code>rank</code>).</strong> The requested rank limits the number of retained singular
+  directions and hence the number of computed modes. The effective rank can be smaller because
+  of the available matrix dimensions or numerically negligible singular values.</li>
+<li><strong>Component (<code>component</code>).</strong> Select <code>U</code>, <code>V</code>, <code>W</code> or <code>Vmag</code>. The default is <code>U</code>.</li>
+<li><strong>DMD method (<code>method</code>).</strong> Use <code>exact</code> (default) or <code>projected</code>.</li>
+<li><strong>Prediction (<code>predict</code>).</strong> Adds the requested number of future snapshots to the modal time
+  dynamics and, when saving, to the reconstructed data. Prediction is an extrapolation of the
+  fitted DMD model, not an additional measurement.</li>
+<li><strong>Spatial dimensions (<code>dim</code>).</strong> Supply <code>nx ny</code> if the input file does not contain <code>dim</code>, or to
+  override the dimensions stored in the file. The product must equal <code>N</code>.</li>
+<li><strong>Flattening order (<code>order</code>).</strong> Use <code>C</code> for NumPy row-major data (default) or <code>F</code> for MATLAB
+  column-major data. The selected order must match the way the original fields were flattened.</li>
+<li><strong>Figure resolution (<code>dpi</code>).</strong> Applies to figures written by the <code>save</code> command; default is 300.</li>
+<li><strong>Progress display.</strong> Progress bars can be disabled with <code>--no-progress</code>.</li>
+</ul>
+<p>The time vector is (t_k=k\Delta t), including predicted time instances when <code>predict</code> is nonzero.</p>
+<h2 id="commands-and-outputs">Commands and outputs</h2>
+<table>
+<thead>
+<tr>
+<th>command</th>
+<th>purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dmd save</code></td>
+<td>Run DMD and save arrays, CSV data, figures and a full reconstruction</td>
+</tr>
+<tr>
+<td><code>dmd preview</code></td>
+<td>Run DMD and display figures without writing result files</td>
+</tr>
+<tr>
+<td><code>dmd reconstruct</code></td>
+<td>Rebuild data from saved DMD results using all modes or a selected subset</td>
+</tr>
+</tbody>
+</table>
+<h3 id="1-save-results">1. Save results</h3>
+<pre><code class="language-bash">python dmd.py save -i piv_data.npz -c U -o ./results -t 0.002 -r 20
+</code></pre>
+<p>For MATLAB-flattened fields and a prediction of 100 additional snapshots:</p>
+<pre><code class="language-bash">python dmd.py save -i piv_data.mat -c W -o ./results -t 0.002 -r 20 --order F --predict 100
+</code></pre>
+<p>To select a spatial grid explicitly:</p>
+<pre><code class="language-bash">python -m dmd save -i piv_data.npz -c V -o ./results -t 0.002 -r 10 --dim 120 80
+</code></pre>
+<p>The output directory is created as:</p>
+<pre><code class="language-text">&lt;output-dir&gt;/&lt;input-file-stem&gt;_&lt;YYYYMMDD&gt;/&lt;component&gt;/
+</code></pre>
+<p>For example, an input named <code>piv_data.npz</code> analysed for component <code>U</code> is saved below a
+date-stamped <code>piv_data_YYYYMMDD/U/</code> directory.</p>
+<h3 id="2-preview-without-saving">2. Preview without saving</h3>
+<pre><code class="language-bash">python -m dmd preview -i piv_data.npz -c V -t 0.002 -r 10 --dim 120 80
+</code></pre>
+<p>The preview command displays the DMD figures and does not write result files. It can be useful for
+checking the selected component, rank and spatial representation before running a saved analysis.</p>
+<h3 id="3-reconstruct-from-saved-results">3. Reconstruct from saved results</h3>
+<p>Use all saved modes:</p>
+<pre><code class="language-bash">python -m dmd reconstruct -p ./results/piv_data_YYYYMMDD/U
+</code></pre>
+<p>Use only the four leading modes:</p>
+<pre><code class="language-bash">python -m dmd reconstruct -p ./results/piv_data_YYYYMMDD/U -r 4
+</code></pre>
+<p>Reconstruct a frequency band from 4.5 to 5.5 Hz:</p>
+<pre><code class="language-bash">python -m dmd reconstruct -p ./results/piv_data_YYYYMMDD/U --fmin 4.5 --fmax 5.5
+</code></pre>
+<p>Reconstruct the background (steady) contribution:</p>
+<pre><code class="language-bash">python -m dmd reconstruct -p ./results/piv_data_YYYYMMDD/U --part background
+</code></pre>
+<p>Reconstruct the foreground (non-background) contribution:</p>
+<pre><code class="language-bash">python -m dmd reconstruct -p ./results/piv_data_YYYYMMDD/U --part foreground
+</code></pre>
+<p>Predict 50 additional snapshots and write to a specified file:</p>
+<pre><code class="language-bash">python -m dmd reconstruct -p ./results/piv_data_YYYYMMDD/U \
+    --predict 50 -o ./results/predicted_reconstruction.npy
+</code></pre>
+<p>The <code>reconstruct</code> command reads the saved modes, spectrum and analysis metadata. It does not need
+the original input file.</p>
+<h3 id="reconstruction-selection">Reconstruction selection</h3>
+<p>The reconstruction command supports the following selection options:</p>
+<table>
+<thead>
+<tr>
+<th>option</th>
+<th>meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-p</code>, <code>--dmd-dir</code></td>
+<td>Required directory containing saved DMD results</td>
+</tr>
+<tr>
+<td><code>-r</code>, <code>--top</code></td>
+<td>Use the leading (K) modes in amplitude-sorted order</td>
+</tr>
+<tr>
+<td><code>--fmin</code></td>
+<td>Retain modes with absolute frequency (\geq) this value [Hz]</td>
+</tr>
+<tr>
+<td><code>--fmax</code></td>
+<td>Retain modes with absolute frequency (\leq) this value [Hz]</td>
+</tr>
+<tr>
+<td><code>--part all</code></td>
+<td>Use all selected modes (default)</td>
+</tr>
+<tr>
+<td><code>--part background</code></td>
+<td>Retain modes with (</td>
+</tr>
+<tr>
+<td><code>--part foreground</code></td>
+<td>Retain modes with (</td>
+</tr>
+<tr>
+<td><code>-tol</code>, <code>--omega-tol</code></td>
+<td>Threshold for background/foreground classification [1/s], default <code>0.01</code></td>
+</tr>
+<tr>
+<td><code>--predict</code></td>
+<td>Number of extra snapshots beyond the original record, default <code>0</code></td>
+</tr>
+<tr>
+<td><code>-o</code>, <code>--output</code></td>
+<td>Output <code>.npy</code> filename</td>
+</tr>
+<tr>
+<td><code>--chunk</code></td>
+<td>Number of snapshots reconstructed per block, default <code>32</code></td>
+</tr>
+<tr>
+<td><code>--no-progress</code></td>
+<td>Disable progress bars</td>
+</tr>
+</tbody>
+</table>
+<p>Frequency selection uses absolute frequency, so positive and negative members of an oscillatory pair
+are treated consistently. When a selected mode has a complex-conjugate partner in the saved
+eigenvalue set, that partner is included automatically. This preserves the real-valued oscillation
+when reconstructing real-valued input data.</p>
+<p>If <code>--output</code> is omitted, the reconstructed array is written into the DMD result directory with a
+filename identifying the number of selected modes and, when applicable, the prediction count.</p>
+<h2 id="output-files">Output files</h2>
+<p>The <code>save</code> command writes the following files into the component result directory:</p>
+<table>
+<thead>
+<tr>
+<th>file</th>
+<th>contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DMD_modes.npy</code></td>
+<td>Complex DMD modes, shape <code>[N, r]</code></td>
+</tr>
+<tr>
+<td><code>DMD_dynamics.npy</code></td>
+<td>Complex modal dynamics, shape <code>[r, Nt + predict]</code></td>
+</tr>
+<tr>
+<td><code>DMD_spectrum.npz</code></td>
+<td>Eigenvalues, continuous-time eigenvalues, growth rates, frequencies, amplitudes, initial amplitudes and periods</td>
+</tr>
+<tr>
+<td><code>DMD_info.npz</code></td>
+<td>Grid dimensions, flattening order, time step, component, effective rank, snapshot count, prediction count and method</td>
+</tr>
+<tr>
+<td><code>DMD_eigs.csv</code></td>
+<td>Mode number, amplitude, real/imaginary eigenvalue parts, eigenvalue magnitude, growth rate, frequency, period and amplitude coefficients</td>
+</tr>
+<tr>
+<td><code>DMD_mode_&lt;i&gt;.png</code></td>
+<td>Real part of each DMD mode; 2D image when grid dimensions are known, otherwise a 1D profile</td>
+</tr>
+<tr>
+<td><code>DMD_dynamics.png</code></td>
+<td>Real part of the time dynamics for each mode</td>
+</tr>
+<tr>
+<td><code>DMD_eigs.png</code></td>
+<td>Discrete eigenvalues in the complex (\lambda)-plane, including the unit circle</td>
+</tr>
+<tr>
+<td><code>DMD_omega.png</code></td>
+<td>Growth rate versus frequency in the continuous-time (\omega)-plane</td>
+</tr>
+<tr>
+<td><code>DMD_spectrum.png</code></td>
+<td>Modal amplitude versus frequency</td>
+</tr>
+<tr>
+<td><code>DMD_reconstructed.png</code></td>
+<td>Comparison of an original middle snapshot and its DMD approximation</td>
+</tr>
+<tr>
+<td><code>DMD_reconstructed.npy</code></td>
+<td>Full reconstructed data, shape <code>[N, Nt + predict]</code>, stored as float32</td>
+</tr>
+</tbody>
+</table>
+<p>The saved mode and dynamics arrays are stored as complex64. The reconstruction is stored as float32.
+The spectrum and information metadata are stored in NumPy <code>.npz</code> archives.</p>
+<h2 id="python-api">Python API</h2>
+<p>The main class is <code>modeflow.dmd.DMD</code>, also exported from the <code>modeflow</code> package.</p>
+<pre><code class="language-python">from modeflow.dmd import DMD
+
+dmd = DMD(
+    source=&quot;piv_data.npz&quot;,
+    dt=0.002,
+    component=&quot;U&quot;,
+    rank=20,
+    method=&quot;exact&quot;,
+    predict=0,
+    progress=True,
+)
+
+dmd.fit()
+</code></pre>
+<p><code>fit()</code> computes the decomposition, prints a short summary, generates the mode, dynamics and
+spectrum figures, and displays the reconstruction comparison. To save results, provide
+<code>target_dir</code> and set <code>save_results=True</code>:</p>
+<pre><code class="language-python">from modeflow.dmd import DMD
+
+dmd = DMD(
+    source=&quot;piv_data.npz&quot;,
+    dt=0.002,
+    component=&quot;U&quot;,
+    rank=20,
+    method=&quot;exact&quot;,
+    predict=50,
+    target_dir=&quot;results&quot;,
+    save_results=True,
+    dpi=300,
+    progress=True,
+)
+
+dmd.fit()
+print(model.out_dir)
+</code></pre>
+<h3 id="constructor-arguments">Constructor arguments</h3>
+<table>
+<thead>
+<tr>
+<th>argument</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>source</code></td>
+<td>Path to a <code>.npz</code> or <code>.mat</code> input file</td>
+</tr>
+<tr>
+<td><code>dt</code></td>
+<td>Time between snapshots [s], required and positive</td>
+</tr>
+<tr>
+<td><code>component</code></td>
+<td><code>U</code>, <code>V</code>, <code>W</code> or <code>Vmag</code>; default <code>U</code></td>
+</tr>
+<tr>
+<td><code>rank</code></td>
+<td>Requested truncation rank; default <code>50</code></td>
+</tr>
+<tr>
+<td><code>method</code></td>
+<td><code>exact</code> or <code>projected</code>; default <code>exact</code></td>
+</tr>
+<tr>
+<td><code>predict</code></td>
+<td>Number of future snapshots; default <code>0</code></td>
+</tr>
+<tr>
+<td><code>dim</code></td>
+<td>Optional <code>(nx, ny)</code> grid dimensions; otherwise uses file metadata</td>
+</tr>
+<tr>
+<td><code>order</code></td>
+<td><code>C</code> or <code>F</code> flattening order; default <code>C</code></td>
+</tr>
+<tr>
+<td><code>target_dir</code></td>
+<td>Parent output directory; required when <code>save_results=True</code></td>
+</tr>
+<tr>
+<td><code>visualize</code></td>
+<td>Whether figures are displayed interactively</td>
+</tr>
+<tr>
+<td><code>save_results</code></td>
+<td>Whether arrays, CSV files and figures are saved</td>
+</tr>
+<tr>
+<td><code>dpi</code></td>
+<td>Saved figure resolution; default <code>300</code></td>
+</tr>
+<tr>
+<td><code>progress</code></td>
+<td>Whether progress bars are shown; default <code>True</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="useful-model-attributes">Useful model attributes</h3>
+<p>After <code>compute()</code> or <code>fit()</code> has run, the principal results are available as attributes:</p>
+<table>
+<thead>
+<tr>
+<th>attribute</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>X</code></td>
+<td>Loaded snapshot matrix, shape <code>[N, Nt]</code></td>
+</tr>
+<tr>
+<td><code>dim</code></td>
+<td>Spatial dimensions, if known</td>
+</tr>
+<tr>
+<td><code>nt</code></td>
+<td>Number of input snapshots</td>
+</tr>
+<tr>
+<td><code>r</code></td>
+<td>Effective number of retained DMD modes</td>
+</tr>
+<tr>
+<td><code>lam</code></td>
+<td>Discrete-time eigenvalues</td>
+</tr>
+<tr>
+<td><code>omega</code></td>
+<td>Continuous-time eigenvalues, <code>log(lam) / dt</code></td>
+</tr>
+<tr>
+<td><code>phi</code></td>
+<td>DMD modes, shape <code>[N, r]</code></td>
+</tr>
+<tr>
+<td><code>b</code></td>
+<td>Initial modal amplitudes</td>
+</tr>
+<tr>
+<td><code>amp</code></td>
+<td>Amplitude measure <code>abs(b) * norm(phi, axis=0)</code></td>
+</tr>
+<tr>
+<td><code>growth</code></td>
+<td>Growth/decay rates, <code>real(omega)</code> [1/s]</td>
+</tr>
+<tr>
+<td><code>freq</code></td>
+<td>Frequencies, <code>imag(omega) / (2*pi)</code> [Hz]</td>
+</tr>
+<tr>
+<td><code>t</code></td>
+<td>Time vector, including predicted times if requested</td>
+</tr>
+<tr>
+<td><code>dynamics</code></td>
+<td>Complex modal dynamics, shape <code>[r, Nt + predict]</code></td>
+</tr>
+<tr>
+<td><code>out_dir</code></td>
+<td>Output directory when saving is enabled</td>
+</tr>
+</tbody>
+</table>
+<p>The class also provides <code>load_data()</code>, <code>compute()</code>, <code>plot_modes()</code>, <code>plot_dynamics()</code>,
+<code>plot_spectra()</code> and <code>fit()</code> methods.</p>
+<h3 id="reconstructing-through-the-python-api">Reconstructing through the Python API</h3>
+<p>The static method <code>DMD.reconstruct_from_files()</code> rebuilds the data from a saved DMD result folder:</p>
+<pre><code class="language-python">from modeflow.dmd import DMD
+
+output_path = DMD.reconstruct_from_files(
+    &quot;results/piv_data_YYYYMMDD/U&quot;,
+    top=4,
+    predict=50,
+    chunk=32,
+    progress=True,
+)
+
+print(output_path)
+</code></pre>
+<p>Optional arguments include <code>top</code>, <code>fmin</code>, <code>fmax</code>, <code>part</code>, <code>omega_tol</code>, <code>predict</code>, <code>chunk</code>,
+<code>output</code> and <code>progress</code>. The method returns the path to the generated <code>.npy</code> reconstruction.
+The selected modes' complex-conjugate partners are included automatically when present.</p>
+<h2 id="practical-checks-and-limitations">Practical checks and limitations</h2>
+<ul>
+<li>Confirm that the input matrix is arranged as <code>[N, Nt]</code>, not <code>[Nt, N]</code>.</li>
+<li>Confirm that <code>dt</code> is expressed in seconds and matches the acquisition interval.</li>
+<li>Confirm that <code>dim[0] * dim[1]</code> equals the number of spatial rows <code>N</code>.</li>
+<li>Use <code>--order F</code> for MATLAB column-major flattened fields; do not select it solely because the
+  source file has a <code>.mat</code> extension—the flattening order of the stored data must be known.</li>
+<li>Select a truncation rank appropriate to the data and inspect the resulting modes and spectra.</li>
+<li>DMD does not subtract the temporal mean. Interpret near-zero-frequency/background modes in that
+  context.</li>
+<li>Future snapshots are model extrapolations. Their reliability depends on how well the fitted
+  DMD modes represent the underlying dynamics.</li>
+<li>Reconstruction requires the saved <code>DMD_modes.npy</code>, <code>DMD_spectrum.npz</code> and <code>DMD_info.npz</code> files.</li>
+</ul>
+<p>The implementation checks for invalid component names, non-positive time steps, invalid ranks,
+unsupported methods and flattening orders, negative prediction counts, invalid figure resolution,
+missing input files, unsupported file extensions, non-numeric or incorrectly shaped data,
+inconsistent grid dimensions and zero-valued data.</p>
+<h2 id="references">References</h2>
+<ul>
+<li>P. J. Schmid, “Dynamic mode decomposition of numerical and experimental data,” <em>Journal of Fluid
+  Mechanics</em>, 656, 5–28 (2010). https://doi.org/10.1017/S0022112010001217</li>
+<li>J. H. Tu, C. W. Rowley, D. M. Luchtenburg, S. L. Brunton and J. N. Kutz, “On dynamic mode
+  decomposition: Theory and applications,” <em>Journal of Computational Dynamics</em>, 1(2), 391–421
+  (2014). https://doi.org/10.3934/jcd.2014.1.391</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
