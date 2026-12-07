@@ -1,4 +1,4 @@
-cff-version: 1.2.0
+cff-version: 0.1.3
 message: >-
   If you use pyModeFlow in your work, please cite the software with the metadata below
   and also cite the papers listed under "references", which describe the methods it implements.

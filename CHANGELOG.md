@@ -4,14 +4,23 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/). Versions are derived from git tags (`vX.Y.Z`).
 
-## [Unreleased]
 
-### Planned
-- See [docs/roadmap.md](docs/roadmap.md).
+## [0.1.3] - 2026-12-07
 
-## [0.1.0] - 2026-12-03
+### Added
+- Added comprehensive DMD test coverage in `tests/test_dmd.py`.
+- Added tests for DMD eigenvalue and frequency recovery.
+- Added exact and projected DMD validation.
+- Added reconstruction and prediction tests.
+- Added tests for saving and loading DMD results.
+- Added validation and CLI tests.
 
-First packaged release. It combines two standalone scripts into one installable package.
+### Improved
+- Standardized the DMD eigenvalue output filename to `DMD_eigs.csv`.
+
+### Testing
+- Expanded automated test coverage to include Dynamic Mode Decomposition.
+
 
 # pyModeFlow v0.1.1 – First Official Release
 
@@ -50,6 +59,10 @@ This is the first official stable release of pyModeFlow.
 - Verification of SPOD and Snapshot POD workflows.
 - CLI save and replot testing.
 
+## [0.1.0] - 2026-12-03
+
+First packaged release. It combines two standalone scripts into one installable package.
+
 ### Added
 - `snap-pod` / `modeflow.SnapshotPOD`: snapshot POD by the method of snapshots (modes,
   time coefficients, energy ratio, PSD of the coefficients, reconstruction from saved files).
@@ -76,3 +89,8 @@ This is the first official stable release of pyModeFlow.
 - Project cleaned and rebuilt.
 - Automated test suite executed.
 - Core functionality and command-line workflows tested.
+
+
+### Planned
+- See [docs/roadmap.md](docs/roadmap.md).
+
