@@ -1,10 +1,10 @@
 # pyModeFlow
 
-[![CI](https://github.com/drmcekwonu/pyModeFlow/actions/workflows/ci.yml/badge.svg)](https://github.com/mcekwonu/pyModeFlow/actions/workflows/ci.yml)
+[![CI](https://github.com/drmcekwonu/pyModeFlow/actions/workflows/ci.yml/badge.svg)](https://github.com/drmcekwonu/pyModeFlow/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/pyModeFlow.svg)](https://pypi.org/project/pyModeFlow/)
 [![Python](https://img.shields.io/pypi/pyversions/pyModeFlow.svg)](https://pypi.org/project/pyModeFlow/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-<!-- [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24769536.svg)](https://doi.org/10.5281/zenodo.24769536)  -->
+<!-- [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24918127.svg)](https://doi.org/10.5281/zenodo.24918127)  -->
 
 Framework for Modal decompositions of **time-resolved experimental and schlieren data** (u, v or w snapshots), as a Python package
 with command line tools:
@@ -156,7 +156,7 @@ Related references (Welch 1967, Towne et al. 2018, Sirovich 1987) are listed in
 ## Development, releases and roadmap
 
 - Contributing and tests: [CONTRIBUTING.md](CONTRIBUTING.md) (`pip install -e ".[dev]"`, `pytest`)
-- Versions come from git tags (`v0.2.0`); how to release: [docs/releasing.md](docs/releasing.md)
+- Versions come from git tags (`vx.x.x`); how to release: [docs/releasing.md](docs/releasing.md)
 - Changes: [CHANGELOG.md](CHANGELOG.md); ideas for future development: [docs/roadmap.md](docs/roadmap.md)
 
 ## License

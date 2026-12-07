@@ -1,6 +1,6 @@
 site_name: pyModeFlow Documentation
 
-site_description: Snapshot POD, spectral POD and Dynamic Mode Decomposition (DMD) of time-resolved experimental and schlieren image data
+site_description: Snapshot POD, spectral POD and Dynamic Mode Decomposition of time-resolved experimental and schlieren image data
 site_author: Ekwonu Michael Chukwuemeka
 repo_url: https://github.com/drmcekwonu/pyModeFlow
 
@@ -11,20 +11,6 @@ theme:
    - navigation.secitions
    - navigation.top
    - search.highlight
-  palette:
-    - scheme: default
-      primary: indigo
-      accent: amber
-      toggle:
-        icon: material/brightness-7
-        name: Switch to dark mode
-
-    - scheme: slate
-      primary: indigo
-      accent: amber
-      toggle:
-        icon: material/brightness-4
-        name: Switch to light mode
  
 nav:
   - Home: index.md
