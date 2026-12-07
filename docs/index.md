@@ -17,3 +17,5 @@ python3 -m pymodeflow.synthetic synthetic_data.npz          # synthetic data wit
 python3 -m snap-pod save -i symthetic_data.npz -c U -t 0.002 -o results --order C
 python3 -m spod save     -i synthetic_data.npz -c U -t 0.002 -o results --nfft 256
 ```
+
+
