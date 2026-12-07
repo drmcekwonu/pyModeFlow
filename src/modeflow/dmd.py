@@ -23,7 +23,7 @@ Algorithm (exact DMD; the hand-written notes, Tu et al. 2014, Brunton & Kutz, Py
   4. [W, D] = eig(Atilde)         lambda = diag(D)
   5. omega = log(lambda) / dt                                 (continuous time)
   6. phi = X2 Vr Sr^-1 W                                      (DMD modes, N x r)
-  7. b = phi \\ X[:, 0]                                        (mode amplitudes)
+  7. b = phi \\ X[:, 0]                                       (mode amplitudes)
   8. X_dmd(t) = phi @ (b * exp(omega * t))                    (t may extend beyond the data)
 
 Relation to the references: step 6 is the exact DMD of Tu et al. (2014) as in
@@ -37,10 +37,10 @@ Results
 -------
   DMD modes          DMD_modes.npy [N, r] and DMD_mode_<i>.png (2D, shape (nx, ny))
   time dynamics      DMD_dynamics.npy = b * exp(omega * t), DMD_dynamics.png
-  DMD spectra        DMD_eigenvalues.png (lambda plane), DMD_omega.png (omega plane),
+  DMD spectra        DMD_eigs.png (lambda plane), DMD_omega.png (omega plane),
                      DMD_spectrum.png (amplitude vs frequency)
   growth/decay rate  Re(omega) [1/s] and frequency Im(omega)/(2 pi) [Hz] in
-                     DMD_eigenvalues.csv and DMD_spectrum.npz
+                     DMD_eigs.csv and DMD_spectrum.npz
   reconstruction     DMD_reconstructed.npy [N, Nt (+ predicted)] (+ a snapshot figure)
 
 Modes are sorted by amplitude |b| * ||phi||, and the arbitrary phase of each
@@ -200,7 +200,6 @@ class DMD:
             self.out_dir = (Path(target_dir)
                             / f"{self.source.stem}_{date.today():%Y%m%d}" / component)
 
-        # filled by load_data() / compute()
         self.X = self.dim = self.nt = None
         self.lam = self.omega = self.b = self.phi = None
         self.growth = self.freq = self.amp = None
@@ -256,7 +255,6 @@ class DMD:
         self.X = self.load_data()
         N, nt, dt = self.X.shape[0], self.nt, self.dt
 
-        # snapshot pairs
         X1 = self.X[:, :-1]
         X2 = self.X[:, 1:]
 
@@ -288,30 +286,32 @@ class DMD:
         ph = phi[np.argmax(np.abs(phi), axis=0), np.arange(phi.shape[1])]
         phi = phi / (ph / np.abs(ph))
 
-        # Amplitudes b = phi \ x0 (least squares)
+        # Amplitudes b = phi \ x0
         b = np.linalg.lstsq(phi, self.X[:, 0].astype(complex), rcond=None)[0]
         amp = np.abs(b) * np.linalg.norm(phi, axis=0)
-        order = np.argsort(-amp, kind="stable")          # most energetic first
+        order = np.argsort(-amp, kind="stable")
         lam, phi, b, amp = lam[order], phi[:, order], b[order], amp[order]
 
-        self.lam, self.phi, self.b, self.amp = lam, phi, b, amp
-        # 5. continuous-time eigenvalues, growth/decay rate and frequency
+        self.lam = lam
+        self.phi = phi
+        self.b = b
+        self.amp = amp
+        # continuous-time eigenvalues, growth/decay rate and frequency
         self.omega = np.log(lam) / dt
-        self.growth = self.omega.real                    # growth (+) / decay (-) rate [1/s]
-        self.freq = self.omega.imag / (2.0 * np.pi)      # frequency [Hz]
+        self.growth = self.omega.real
+        self.freq = self.omega.imag / (2.0 * np.pi)
         self.r = len(lam)
 
-        # 8. time dynamics b * exp(omega * t); t may extend beyond the data (tf)
+        # time dynamics b * exp(omega * t); t may extend beyond the data (tf)
         self.t = np.arange(nt + self.predict) * dt
-        self.dynamics = b[:, None] * np.exp(np.outer(self.omega, self.t))  # [r, Nt + predict]
-
+        self.dynamics = b[:, None] * np.exp(np.outer(self.omega, self.t))
         if self.save_results:
             self.out_dir.mkdir(parents=True, exist_ok=True)
             self._save_results()
 
     def _save_results(self):
         out = self.out_dir
-        np.save(out / "DMD_modes.npy", self.phi.astype(np.complex64))          # [N, r]
+        np.save(out / "DMD_modes.npy", self.phi.astype(np.complex64))
         np.save(out / "DMD_dynamics.npy", self.dynamics.astype(np.complex64))  # [r, Nt + predict]
         period = np.where(self.freq != 0, 1.0 / np.maximum(np.abs(self.freq), 1e-300), np.inf)
         np.savez(out / "DMD_spectrum.npz", lam=self.lam, omega=self.omega,
@@ -324,7 +324,7 @@ class DMD:
         table = np.column_stack([np.arange(1, self.r + 1), self.amp, self.lam.real,
                                  self.lam.imag, np.abs(self.lam), self.growth, self.freq,
                                  period, np.abs(self.b), self.b.real, self.b.imag])
-        np.savetxt(out / "DMD_eigenvalues.csv", table, delimiter=",", fmt="%.8g",
+        np.savetxt(out / "DMD_eigs.csv", table, delimiter=",", fmt="%.8g",
                    header="mode,amplitude,lambda_re,lambda_im,abs_lambda,growth_rate [1/s],"
                           "frequency [Hz],period [s],abs_b,b_re,b_im", comments="")
 
@@ -441,7 +441,6 @@ class DMD:
         t0 = perf_counter()
         print(f"\nComputing DMD of {self.component} ... \n")
         self.compute()
-
         print(f"\n{self.r} DMD modes ({self.method} DMD), dt = {self.dt:g} s")
         print("\n   #   freq [Hz]  growth [1/s]   |lambda|     amplitude")
 

@@ -104,8 +104,8 @@ python3 dmd.py reconstruct -p ./results/piv_data_20261128/U --part background
 
 Writes DMD modes in `DMD_modes.npy` `[N, r]` and saves `DMD_mode_<i>.png` `(2D, shape (nx, ny))`, 
 Dynamics `DMD_dynamics.npy` `(b * exp(omega * t)` and saves `DMD_dynamics.png`, 
-DMD spectra `DMD_eigenvalues.png` `(lambda plane)` and `DMD_omega.png` `(omega plane)` and `DMD_spectrum.png`  (amplitude vs frequency)`
-Growth/decay rate `Re(omega) [1/s] and frequency Im(omega)/(2 pi) [Hz]` in `DMD_eigenvalues.csv` and `DMD_spectrum.npz`
+DMD spectra `DMD_eigs.png` `(lambda plane)` and `DMD_omega.png` `(omega plane)` and `DMD_spectrum.png`  (amplitude vs frequency)`
+Growth/decay rate `Re(omega) [1/s] and frequency Im(omega)/(2 pi) [Hz]` in `DMD_eigs.csv` and `DMD_spectrum.npz`
 Reconstructed data in `DMD_reconstructed.npy [N, Nt (+ predicted)]`: [docs/dmd.md](docs/dmd.md). 
 
 
