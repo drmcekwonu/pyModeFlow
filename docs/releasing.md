@@ -6,13 +6,15 @@ The version number is **not written in the code**: `setuptools-scm` reads it fro
 ## One-time setup
 
 1. **GitHub repository.** Replace the placeholder user name everywhere, then push:
-   ``` bash
+
+```bash
    grep -rl drmcekwonu . | xargs sed -i 's/drmcekwonu/<drmcekwonu>/g'
    git init -b main && git add . && git commit -m "Initial commit"
    git remote add origin git@github.com:<drmcekwonu>/pyModeFlow.git
    git push -u origin main
    git tag v0.1.0 && git push origin v0.1.0        # first release (see below)
-   ```
+```
+
 2. **PyPI name.** Check that `pyModeFlow` is still free at <https://pypi.org/project/pymodeflow/> (otherwise change
    `name` in `pyproject.toml` and the folder `src/modeflow`).
 3. **PyPI trusted publishing** (no tokens): on <https://pypi.org/manage/account/publishing/> add a *pending publisher*:
@@ -30,10 +32,11 @@ The version number is **not written in the code**: `setuptools-scm` reads it fro
 3. Edit `CITATION.cff`: `version:` and `date-released:`.
 4. Commit: `git commit -am "Release X.Y.Z"`.
 5. Tag and push:
-   ``` bash
+
+```bash
    git tag -a vX.Y.Z -m "pyModeFlow X.Y.Z"
    git push origin main --tags
-   ```
+```
 6. The `Release` workflow runs the tests, builds the sdist and wheel, uploads them to PyPI, and creates a GitHub
    release with generated notes. Zenodo archives the release.
 7. Check: `pip install -U pymodeflow && python -c "import pymodeflow; print(pymodeflow.__version__)"`.
