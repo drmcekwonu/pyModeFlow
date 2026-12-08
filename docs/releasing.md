@@ -6,8 +6,8 @@ The version number is **not written in the code**: `setuptools-scm` reads it fro
 ## One-time setup
 
 1. **GitHub repository.** Replace the placeholder user name everywhere, then push:
-   ```bash
-   grep -rl mcekwonu . | xargs sed -i 's/mcekwonu/<drmcekwonu>/g'
+   ``` bash
+   grep -rl drmcekwonu . | xargs sed -i 's/drmcekwonu/<drmcekwonu>/g'
    git init -b main && git add . && git commit -m "Initial commit"
    git remote add origin git@github.com:<drmcekwonu>/pyModeFlow.git
    git push -u origin main
@@ -30,7 +30,7 @@ The version number is **not written in the code**: `setuptools-scm` reads it fro
 3. Edit `CITATION.cff`: `version:` and `date-released:`.
 4. Commit: `git commit -am "Release X.Y.Z"`.
 5. Tag and push:
-   ```bash
+   ``` bash
    git tag -a vX.Y.Z -m "pyModeFlow X.Y.Z"
    git push origin main --tags
    ```
