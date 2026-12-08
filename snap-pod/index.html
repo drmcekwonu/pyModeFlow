@@ -1293,12 +1293,12 @@ data. At least two snapshots are required.</p>
 <div class="arithmatex">\[
 X=[x_0,x_1,\ldots,x_{N_t-1}]\in\mathbb{R}^{N\times N_t},
 \]</div>
-<p>where <span class="arithmatex">\(N=nx\,ny\)</span>. The implementation transposes the data internally so
+<p>where <span class="arithmatex">\(N=nx \times ny\)</span>. The implementation transposes the data internally so
 that each row represents one time snapshot.</p>
 <h3 id="1-temporal-mean-removal">1. Temporal mean removal</h3>
 <p>The temporal mean is calculated at each spatial point and subtracted:</p>
 <div class="arithmatex">\[
-\overline x=\frac{1}{N_t}\sum_{k=0}^{N_t-1}x_k,
+\overline X=\frac{1}{N_t}\sum_{k=0}^{N_t-1}x_k,
 \qquad
 X^{*}=X-\overline X.
 \]</div>
@@ -1309,7 +1309,7 @@ eigenproblem remain finite.</p>
 <h3 id="2-temporal-correlation-matrix">2. Temporal correlation matrix</h3>
 <p>The method of snapshots forms the temporal correlation matrix:</p>
 <div class="arithmatex">\[
-C=X^{*}^T X^{*}\in\mathbb{R}^{N_t\times N_t}.
+C=X^{*T} X^{*}\in\mathbb{R}^{N_t\times N_t}.
 \]</div>
 <p>The implementation accumulates this matrix in float64 using blocks of
 spatial grid points. This avoids constructing an additional full-size
@@ -1375,13 +1375,13 @@ selected energy rank.</p>
 <hr />
 <p>mean removal            <span class="arithmatex">\(X^{*}=X-\overline X\)</span>                             NaN-aware mean; saved as
                                                                             <code>POD_mean.npy</code></p>
-<p>correlation matrix      <span class="arithmatex">\(C=X^{*}^T X^{*}\)</span>                                 Accumulated 
+<p>correlation matrix      <span class="arithmatex">\(C=X^{*T} X^{*}\)</span>                                  Accumulated 
                                                                             over spatial blocks</p>
 <p>eigenproblem            <span class="arithmatex">\(CV=V\Lambda\)</span>                                     <code>numpy.linalg.eigh</code></p>
 <p>singular values         <span class="arithmatex">\(s_i=\sqrt{\lambda_i}\)</span>                            Descending order;
                                                                             numerical rank threshold
                                                                             <span class="arithmatex">\(10^{-3}s_1\)</span></p>
-<p>spatial modes           <span class="arithmatex">\(\phi_i=X^{*}v_i/s_i\)</span>                                Orthonormal spatial
+<p>spatial modes           <span class="arithmatex">\(\phi_i=X^{*}v_i/s_i\)</span>                             Orthonormal spatial
                                                                             modes</p>
 <p>coefficients            <span class="arithmatex">\(a_i(t)=s_i v_i(t)\)</span>                               Saved as
                                                                             <code>POD_coefficients.npy</code></p>
