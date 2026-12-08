@@ -59,7 +59,7 @@ The temporal mean is calculated at each spatial point and subtracted:
 $$
 \overline x=\frac{1}{N_t}\sum_{k=0}^{N_t-1}x_k,
 \qquad
-X'=X-\overline x.
+X^{*}=X-\overline X.
 $$
 
 
@@ -73,7 +73,7 @@ eigenproblem remain finite.
 The method of snapshots forms the temporal correlation matrix:
 
 $$
-C=X'^T X'\in\mathbb{R}^{N_t\times N_t}.
+C=X^{*}^T X^{*}\in\mathbb{R}^{N_t\times N_t}.
 $$
 
 The implementation accumulates this matrix in float64 using blocks of
@@ -129,7 +129,7 @@ $$
 The reconstruction using the first (r) modes is
 
 $$
-X_r=\overline x+\Phi_r A_r,
+X_r=\overline X + \Phi_r A_r,
 $$
 
 where $\Phi_r$ contains the selected spatial modes and $A_r$ contains
@@ -162,31 +162,31 @@ plotting. This allows the saved files to support a reconstruction at the
 selected energy rank.
 
   -----------------------------------------------------------------------------------------------
-  step                    formula                                        implementation
-  ----------------------- ---------------------------------------------- ------------------------
-  mean removal            $X'=X-\overline x$                             NaN-aware mean; saved as
-                                                                         `POD_mean.npy`
+  step                    formula                                           implementation
+  -----------------------------------------------------------------------------------------------
+  mean removal            $X^{*}=X-\overline X$                             NaN-aware mean; saved as
+                                                                            `POD_mean.npy`
 
-  correlation matrix      $C=X'^T X'$                                    Accumulated in float64
-                                                                         over spatial blocks
+  correlation matrix      $C=X^{*}^T X^{*}$                                 Accumulated 
+                                                                            over spatial blocks
 
-  eigenproblem            $CV=V\Lambda$                                  `numpy.linalg.eigh`
+  eigenproblem            $CV=V\Lambda$                                     `numpy.linalg.eigh`
 
-  singular values         $s_i=\sqrt{\lambda_i}$                         Descending order;
-                                                                         numerical rank threshold
-                                                                         $10^{-3}s_1$
+  singular values         $s_i=\sqrt{\lambda_i}$                            Descending order;
+                                                                            numerical rank threshold
+                                                                            $10^{-3}s_1$
 
-  spatial modes           $\phi_i=X'v_i/s_i$                             Orthonormal spatial
-                                                                         modes
+  spatial modes           $\phi_i=X^{*}v_i/s_i$                                Orthonormal spatial
+                                                                            modes
 
-  coefficients            $a_i(t)=s_i v_i(t)$                            Saved as
-                                                                         `POD_coefficients.npy`
+  coefficients            $a_i(t)=s_i v_i(t)$                               Saved as
+                                                                            `POD_coefficients.npy`
 
-  energy ratio            $E(r)=\sum_{i=1}^r\lambda_i/\sum_i\lambda_i$   `--energy`, default
-                                                                         `0.99`
+  energy ratio            $E(r)=\sum_{i=1}^r\lambda_i/\sum_i\lambda_i$      `--energy`, default
+                                                                            `0.99`
 
-  coefficient spectrum    Welch PSD of leading coefficients              Hann window, spectrum
-                                                                         scaling
+  coefficient spectrum    Welch PSD of leading coefficients                 Hann window, spectrum
+                                                                            scaling
   -----------------------------------------------------------------------------------------------
 
 ## Choosing the analysis parameters
