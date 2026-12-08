@@ -49,7 +49,7 @@ $$
 X=[x_0,x_1,\ldots,x_{N_t-1}]\in\mathbb{R}^{N\times N_t},
 $$
 
-where $N=nx\,ny$. The implementation transposes the data internally so
+where $N=nx \times ny$. The implementation transposes the data internally so
 that each row represents one time snapshot.
 
 ### 1. Temporal mean removal
@@ -57,7 +57,7 @@ that each row represents one time snapshot.
 The temporal mean is calculated at each spatial point and subtracted:
 
 $$
-\overline x=\frac{1}{N_t}\sum_{k=0}^{N_t-1}x_k,
+\overline X=\frac{1}{N_t}\sum_{k=0}^{N_t-1}x_k,
 \qquad
 X^{*}=X-\overline X.
 $$
@@ -73,7 +73,7 @@ eigenproblem remain finite.
 The method of snapshots forms the temporal correlation matrix:
 
 $$
-C=X^{*}^T X^{*}\in\mathbb{R}^{N_t\times N_t}.
+C=X^{*T} X^{*}\in\mathbb{R}^{N_t\times N_t}.
 $$
 
 The implementation accumulates this matrix in float64 using blocks of
@@ -167,7 +167,7 @@ selected energy rank.
   mean removal            $X^{*}=X-\overline X$                             NaN-aware mean; saved as
                                                                             `POD_mean.npy`
 
-  correlation matrix      $C=X^{*}^T X^{*}$                                 Accumulated 
+  correlation matrix      $C=X^{*T} X^{*}$                                  Accumulated 
                                                                             over spatial blocks
 
   eigenproblem            $CV=V\Lambda$                                     `numpy.linalg.eigh`
@@ -176,7 +176,7 @@ selected energy rank.
                                                                             numerical rank threshold
                                                                             $10^{-3}s_1$
 
-  spatial modes           $\phi_i=X^{*}v_i/s_i$                                Orthonormal spatial
+  spatial modes           $\phi_i=X^{*}v_i/s_i$                             Orthonormal spatial
                                                                             modes
 
   coefficients            $a_i(t)=s_i v_i(t)$                               Saved as
