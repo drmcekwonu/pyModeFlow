@@ -26,11 +26,11 @@ nav:
 plugins:
  - search
  - macros
- - table-reader
  
 markdown_extensions:
   - pymdownx.arithmatex:
       generic: true
+  - tables
 
 extra_javascript:
   - mathjax.js
