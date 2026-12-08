@@ -828,13 +828,15 @@
 (<code>v0.2.0</code> -&gt; <code>0.2.0</code>; commits after a tag get a <code>.devN</code> suffix). To release, update the changelog, tag, push.</p>
 <h2 id="one-time-setup">One-time setup</h2>
 <ol>
-<li><strong>GitHub repository.</strong> Replace the placeholder user name everywhere, then push:
-   <code>bash
-   grep -rl drmcekwonu . | xargs sed -i 's/drmcekwonu/&lt;drmcekwonu&gt;/g'
-   git init -b main &amp;&amp; git add . &amp;&amp; git commit -m "Initial commit"
+<li><strong>GitHub repository.</strong> Replace the placeholder user name everywhere, then push:</li>
+</ol>
+<pre><code class="language-bash">   grep -rl drmcekwonu . | xargs sed -i 's/drmcekwonu/&lt;drmcekwonu&gt;/g'
+   git init -b main &amp;&amp; git add . &amp;&amp; git commit -m &quot;Initial commit&quot;
    git remote add origin git@github.com:&lt;drmcekwonu&gt;/pyModeFlow.git
    git push -u origin main
-   git tag v0.1.0 &amp;&amp; git push origin v0.1.0        # first release (see below)</code></li>
+   git tag v0.1.0 &amp;&amp; git push origin v0.1.0        # first release (see below)
+</code></pre>
+<ol>
 <li><strong>PyPI name.</strong> Check that <code>pyModeFlow</code> is still free at <a href="https://pypi.org/project/pymodeflow/">https://pypi.org/project/pymodeflow/</a> (otherwise change
    <code>name</code> in <code>pyproject.toml</code> and the folder <code>src/modeflow</code>).</li>
 <li><strong>PyPI trusted publishing</strong> (no tokens): on <a href="https://pypi.org/manage/account/publishing/">https://pypi.org/manage/account/publishing/</a> add a <em>pending publisher</em>:
@@ -851,10 +853,12 @@
 <li>Edit <code>CHANGELOG.md</code>: move <em>Unreleased</em> entries under <code>## [X.Y.Z] - date</code>.</li>
 <li>Edit <code>CITATION.cff</code>: <code>version:</code> and <code>date-released:</code>.</li>
 <li>Commit: <code>git commit -am "Release X.Y.Z"</code>.</li>
-<li>Tag and push:
-   <code>bash
-   git tag -a vX.Y.Z -m "pyModeFlow X.Y.Z"
-   git push origin main --tags</code></li>
+<li>Tag and push:</li>
+</ol>
+<pre><code class="language-bash">   git tag -a vX.Y.Z -m &quot;pyModeFlow X.Y.Z&quot;
+   git push origin main --tags
+</code></pre>
+<ol>
 <li>The <code>Release</code> workflow runs the tests, builds the sdist and wheel, uploads them to PyPI, and creates a GitHub
    release with generated notes. Zenodo archives the release.</li>
 <li>Check: <code>pip install -U pymodeflow &amp;&amp; python -c "import pymodeflow; print(pymodeflow.__version__)"</code>.</li>
