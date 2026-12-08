@@ -26,7 +26,7 @@ nav:
 plugins:
  - search
  - macros
- - table
+ - table-reader
  
 markdown_extensions:
   - pymdownx.arithmatex:
