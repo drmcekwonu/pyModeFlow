@@ -140,8 +140,8 @@ this phase so that the largest-magnitude element of each mode is real
 and positive.
 
   --------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  step                    operation                                                                                       implementation
-  ----------------------- ----------------------------------------------------------------------------------------------- -------------------------------------------
+  step                    | operation                                                                                     |  implementation
+  -------------------------------------------------------------------------------------------------------------------------------------------------------------------
   mean removal            $q'=q-\overline q$                                                                              Temporal mean removed; saved as
                                                                                                                           `SPOD_mean.npy`
 
@@ -241,8 +241,8 @@ weights file overrides `dx` and `dy`.
 ## Commands
 
   -----------------------------------------------------------------------
-  command                             purpose
-  ----------------------------------- -----------------------------------
+  Command                         |    Purpose
+  -----------------------------------------------------------------------
   `spod save`                         Run SPOD and save arrays, CSV files
                                       and figures
 
@@ -334,8 +334,8 @@ figures are displayed rather than saved.
 The `save` and `preview` commands share the following analysis options:
 
   -----------------------------------------------------------------------
-  option                              description
-  ----------------------------------- -----------------------------------
+  option                          |    description
+  -----------------------------------------------------------------------
   `-i`, `--input`                     Required `.npz` or `.mat` input
                                       file
 
@@ -386,8 +386,8 @@ The `save` and `preview` commands share the following analysis options:
 
 Additional `save` options:
 
-  option                 description
-  ---------------------- ----------------------------------------
+  option              |   description
+  ---------------------------------------------------------------
   `-o`, `--output-dir`   Required output root directory
   `--dpi`                Saved figure resolution; default `300`
   `--show`               Also display figures while saving
@@ -395,8 +395,8 @@ Additional `save` options:
 Additional `replot` options:
 
   -----------------------------------------------------------------------
-  option                              description
-  ----------------------------------- -----------------------------------
+  option                           |   description
+  -----------------------------------------------------------------------
   `-p`, `--mode-dir`                  Required directory containing saved
                                       SPOD result files
 
@@ -419,8 +419,8 @@ Additional `replot` options:
 The `save` command writes results into the component output directory.
 
   --------------------------------------------------------------------------------------------
-  file                                contents
-  ----------------------------------- --------------------------------------------------------
+  File                              |  Contents
+  --------------------------------------------------------------------------------------------
   `SPOD_modes.npy`                    Complex SPOD modes, shape `[n_freq, N, n_modes]`
 
   `SPOD_mean.npy`                     Removed temporal mean, shape `[N]`
@@ -508,8 +508,8 @@ print(model.out_dir)
 ### Constructor arguments
 
   -----------------------------------------------------------------------
-  argument                            description
-  ----------------------------------- -----------------------------------
+  Argument                      |      Description
+  -----------------------------------------------------------------------
   `source`                            Path to `.npz` or `.mat` input file
 
   `dt`                                Time between snapshots \[s\],
@@ -575,8 +575,8 @@ After `compute()` or `fit()` has run, the following attributes are
 available:
 
   -----------------------------------------------------------------------
-  attribute                           description
-  ----------------------------------- -----------------------------------
+  Attribute                      |     Description
+  -----------------------------------------------------------------------
   `dim`                               Spatial grid dimensions, or `None`
                                       if unavailable
 
