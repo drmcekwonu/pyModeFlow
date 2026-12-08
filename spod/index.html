@@ -1219,7 +1219,7 @@ eigenvectors, then normalized so that</p>
 this phase so that the largest-magnitude element of each mode is real
 and positive.</p>
 <hr />
-<p>step                    operation                                                                                       implementation</p>
+<p>step                     operation                                                                                       implementation</p>
 <hr />
 <p>mean removal            <span class="arithmatex">\(q'=q-\overline q\)</span>                                                                              Temporal mean removed; saved as
                                                                                                                           <code>SPOD_mean.npy</code></p>
@@ -1300,7 +1300,7 @@ It may be one-dimensional with <code>N</code> values, or two-dimensional with sh
 weights file overrides <code>dx</code> and <code>dy</code>.</p>
 <h2 id="commands">Commands</h2>
 <hr />
-<p>command                             purpose</p>
+<p>Command                             Purpose</p>
 <hr />
 <p><code>spod save</code>                         Run SPOD and save arrays, CSV files
                                       and figures</p>
@@ -1411,7 +1411,7 @@ figures are displayed rather than saved.</p>
 <h2 id="output-files">Output files</h2>
 <p>The <code>save</code> command writes results into the component output directory.</p>
 <hr />
-<p>file                                contents</p>
+<p>File                                Contents</p>
 <hr />
 <p><code>SPOD_modes.npy</code>                    Complex SPOD modes, shape <code>[n_freq, N, n_modes]</code></p>
 <p><code>SPOD_mean.npy</code>                     Removed temporal mean, shape <code>[N]</code></p>
@@ -1482,7 +1482,7 @@ print(model.out_dir)
 </code></pre>
 <h3 id="constructor-arguments">Constructor arguments</h3>
 <hr />
-<p>argument                            description</p>
+<p>Argument                            Description</p>
 <hr />
 <p><code>source</code>                            Path to <code>.npz</code> or <code>.mat</code> input file</p>
 <p><code>dt</code>                                Time between snapshots [s],
@@ -1526,7 +1526,7 @@ print(model.out_dir)
 <p>After <code>compute()</code> or <code>fit()</code> has run, the following attributes are
 available:</p>
 <hr />
-<p>attribute                           description</p>
+<p>Attribute                           Description</p>
 <hr />
 <p><code>dim</code>                               Spatial grid dimensions, or <code>None</code>
                                       if unavailable</p>
