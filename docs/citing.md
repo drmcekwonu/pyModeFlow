@@ -17,4 +17,4 @@ GitHub's *Cite this repository* button exports BibTeX and APA). Every GitHub rel
 
 ## Acknowledging use in a paper
 
-> pyModeFlow: Snapshot Proper Orthogonal Decompostion (snapPOD), Spectral Proper Orthogonal Decomposition (SPOD) and Dynamic Mode Decomposition (DMD) of time-resolved experimental and schlieren image data [Ekwonu, 2026](doi.org/10.5281/zenodo.24918127)
+> pyModeFlow: Snapshot Proper Orthogonal Decompostion (snapPOD), Spectral Proper Orthogonal Decomposition (SPOD) and Dynamic Mode Decomposition (DMD) of time-resolved experimental and schlieren image data [Ekwonu, 2026](https://doi.org/10.5281/zenodo.24918127)
