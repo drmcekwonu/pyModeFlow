@@ -161,12 +161,12 @@ number of modes and coefficients, even if fewer modes were requested for
 plotting. This allows the saved files to support a reconstruction at the
 selected energy rank.
 
-| step | formula | implementation |
+| Step | Formula | Implementation |
 | --- | --- | --- |
 | mean removal | $X^{*}=X-\overline X$ | NaN-aware mean; saved as `POD_mean.npy` |
 | correlation matrix | $C=X^{*T} X^{*}$ | Accumulated over spatial blocks |
 | eigenproblem | $CV=V\Lambda$ | `numpy.linalg.eigh` |
-| singular values | $s_i=\\sqrt{\\lambda_i}$ | Descending order; numerical rank threshold $10^{-3}s_1$ |
+| singular values | $s_i=\sqrt{\lambda_i}$ | Descending order; numerical rank threshold $10^{-3}s_1$ |
 | spatial modes | $\phi_i=X^{*}v_i/s_i$ | Orthonormal spatial modes |
 | coefficients | $a_i(t)=s_i v_i(t)$ | Saved as `POD_coefficients.npy` |
 | energy ratio | $E(r)=\sum_{i=1}^r\lambda_i/\sum_i\lambda_i$ | `--energy`, default `0.99` |
