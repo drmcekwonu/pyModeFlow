@@ -139,29 +139,17 @@ The modes are defined up to a complex phase. The implementation fixes
 this phase so that the largest-magnitude element of each mode is real
 and positive.
 
-  --------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  step                     operation                                                                                       implementation
-  -------------------------------------------------------------------------------------------------------------------------------------------------------------------
-  mean removal            $q'=q-\overline q$                                                                              Temporal mean removed; saved as
-                                                                                                                          `SPOD_mean.npy`
-
-  Welch segmentation      $N_{\mathrm{blk}}=\lfloor(N_t-N_{\mathrm{ovlp}})/(N_{\mathrm{FFT}}-N_{\mathrm{ovlp}})\rfloor$   `--nfft`, `--novlp`
-
-  window                  Hamming, Hann or rectangular                                                                    `--window`
-
-  window correction       $a_w=N_{\mathrm{FFT}}/\sum w$, or energy correction                                             `--window-correction`
-
-  Fourier transform       windowed real FFT of every block                                                                `scipy.fft.rfft`
-
-  CSD normalization       $1/(N_{\mathrm{blk}}-\mathrm{ddof})$                                                            `--ddof`
-
-  eigenproblem            method of snapshots at every frequency                                                          $N_{\mathrm{blk}}\times N_{\mathrm{blk}}$
-                                                                                                                          eigenproblem
-
-  mode normalization      $\Phi^H W\Phi=I$                                                                                weighted orthonormal modes
-
-  confidence bounds       chi-squared interval with $2N_{\mathrm{blk}}$ degrees of freedom                                `--confidence`
-  -------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Step | Operation | Implementation |
+|---|---|---|
+| Mean removal | $(q^{'}=q-\overline q)$ | Temporal mean removed; saved as `SPOD_mean.npy` |
+| Welch segmentation | $(N_{\mathrm{blk}}=\lfloor(N_t-N_{\mathrm{ovlp}}) / (N_{\mathrm{FFT}}-N_{\mathrm{ovlp}}) \rfloor)$ | `--nfft`, `--novlp` |
+| Window | Hamming, Hann or rectangular | `--window` |
+| Window correction | $(a_{w}=N_{\mathrm{FFT}}/ \sum w)$, or energy correction | `--window-correction` |
+| Fourier transform | Windowed real FFT of every block | `scipy.fft.rfft` |
+| CSD normalization | $(1/(N_{\mathrm{blk}}-\mathrm{ddof}))$ | `--ddof` |
+| Eigenproblem | Method of snapshots at every frequency | $(N_{\mathrm{blk}} \times N_{\mathrm{blk}})$ eigenproblem |
+| Mode normalization | $(\Phi^H W\Phi=I)$ | Weighted orthonormal modes |
+| Confidence bounds | Chi-squared interval with $(2N_{\mathrm{blk}})$ degrees of freedom | `--confidence` |
   
 For real-valued data, the energy at interior positive-frequency bins is
 doubled to account for the folded negative-frequency contribution. The
@@ -225,7 +213,7 @@ The weighted inner product uses a diagonal weight matrix (W). With
 constant grid spacing, each point receives the cell-area weight
 
 $$
-w_i=dx\,dy.
+w_i=dx, dy.
 $$
 
 Use `--dx` and `--dy` to specify the grid spacing. The defaults are both
@@ -240,18 +228,12 @@ weights file overrides `dx` and `dy`.
 
 ## Commands
 
-  -----------------------------------------------------------------------
-  Command                             Purpose
-  -----------------------------------------------------------------------
-  `spod save`                         Run SPOD and save arrays, CSV files
-                                      and figures
+| Command | Purpose |
+|---|---|
+| `spod save` | Run SPOD and save arrays, CSV files and figures |
+| `spod preview` | Run SPOD and display figures without writing result files |
+| `spod replot` | Draw modes from saved results at selected frequencies |
 
-  `spod preview`                      Run SPOD and display figures
-                                      without writing result files
-
-  `spod replot`                       Draw modes from saved results at
-                                      selected frequencies
-  -----------------------------------------------------------------------
 
 ### 1. Save an SPOD analysis
 
@@ -333,118 +315,59 @@ figures are displayed rather than saved.
 
 The `save` and `preview` commands share the following analysis options:
 
-  -----------------------------------------------------------------------
-  option                              description
-  -----------------------------------------------------------------------
-  `-i`, `--input`                     Required `.npz` or `.mat` input
-                                      file
-
-  `-c`, `--component`                 `U`, `V`, `W` or `Vmag`; default
-                                      `U`
-
-  `-t`, `--dt`                        Required time step between
-                                      snapshots \[s\]
-
-  `--dim NX NY`                       Optional spatial dimensions;
-                                      otherwise read from the file
-
-  `--order {C,F}`                     Flattening order; default `C`
-
-  `--nfft`                            Number of snapshots per Welch block
-
-  `--novlp`                           Number of overlapping snapshots;
-                                      default `nfft/2`
-
-  `-win`, `--window`                  `hamming`, `hann` or `rect`;
-                                      default `hamming`
-
-  `--window-correction`               `amplitude` or `energy`; default
-                                      `amplitude`
-
-  `--ddof`                            CSD normalization choice, `0` or
-                                      `1`; default `1`
-
-  `--confidence`                      Eigenvalue confidence level;
-                                      default `0.99`
-
-  `--dx`, `--dy`                      Grid spacing; defaults `1.0`
-
-  `--weights`                         Optional `.npy` file of positive
-                                      cell-area weights
-
-  `-m`, `--num-modes`                 Number of modes per frequency to
-                                      save and plot; default `5`
-
-  `--plot-freqs`                      One or more frequencies \[Hz\] for
-                                      mode plots
-
-  `--memory-limit`                    Fourier-realization memory
-                                      threshold in GB; default `4.0`
-
-  `--no-progress`                     Disable progress bars
-  -----------------------------------------------------------------------
+| Option | Description |
+|---|---|
+| `-i`, `--input` | Required `.npz` or `.mat` input file |
+| `-c`, `--component` | `U`, `V`, `W` or `Vmag`; default `U` |
+| `-t`, `--dt` | Required time step between snapshots [s] |
+| `--dim NX NY` | Optional spatial dimensions; otherwise read from the file |
+| `--order {C,F}` | Flattening order; default `C` |
+| `--nfft` | Number of snapshots per Welch block |
+| `--novlp` | Number of overlapping snapshots; default `nfft/2` |
+| `-win`, `--window` | `hamming`, `hann` or `rect`; default `hamming` |
+| `--window-correction` | `amplitude` or `energy`; default `amplitude` |
+| `--ddof` | CSD normalization choice, `0` or `1`; default `1` |
+| `--confidence` | Eigenvalue confidence level; default `0.99` |
+| `--dx`, `--dy` | Grid spacing; defaults `1.0` |
+| `--weights` | Optional `.npy` file of positive cell-area weights |
+| `-m`, `--num-modes` | Number of modes per frequency to save and plot; default `5` |
+| `--plot-freqs` | One or more frequencies [Hz] for mode plots |
+| `--memory-limit` | Fourier-realization memory threshold in GB; default `4.0` |
+| `--no-progress` | Disable progress bars |
 
 Additional `save` options:
 
-  option                 description
-  ---------------------------------------------------------------
-  `-o`, `--output-dir`   Required output root directory
-  `--dpi`                Saved figure resolution; default `300`
-  `--show`               Also display figures while saving
+| Option | Description |
+|---|---|
+| `-o`, `--output-dir` | Required output root directory |
+| `--dpi` | Saved figure resolution; default `300` |
+| `--show` | Also display figures while saving |
 
 Additional `replot` options:
 
-  -----------------------------------------------------------------------
-  option                              description
-  -----------------------------------------------------------------------
-  `-p`, `--mode-dir`                  Required directory containing saved
-                                      SPOD result files
-
-  `-fr`, `--freqs`                    Requested frequencies \[Hz\];
-                                      defaults to detected leading-mode
-                                      peaks
-
-  `-m`, `--num-modes`                 Number of modes to draw
-
-  `-o`, `--output-dir`                Directory for selected figures and
-                                      `.npy` mode arrays
-
-  `--dpi`                             Figure resolution; default `300`
-
-  `--show`                            Display figures even when saving
-  -----------------------------------------------------------------------
+| Option | Description |
+|---|---|
+| `-p`, `--mode-dir` | Required directory containing saved SPOD result files |
+| `-fr`, `--freqs` | Requested frequencies [Hz]; defaults to detected leading-mode peaks |
+| `-m`, `--num-modes` | Number of modes to draw |
+| `-o`, `--output-dir` | Directory for selected figures and `.npy` mode arrays |
+| `--dpi` | Figure resolution; default `300` |
+| `--show` | Display figures even when saving |
 
 ## Output files
 
 The `save` command writes results into the component output directory.
 
-  --------------------------------------------------------------------------------------------
-  File                                Contents
-  --------------------------------------------------------------------------------------------
-  `SPOD_modes.npy`                    Complex SPOD modes, shape `[n_freq, N, n_modes]`
-
-  `SPOD_mean.npy`                     Removed temporal mean, shape `[N]`
-
-  `SPOD_spectrum.npz`                 `frequency`, `eigenvalues`, `eigenvalues_lower`,
-                                      `eigenvalues_upper` and `weights`
-
-  `SPOD_info.npz`                     Grid dimensions, flattening order, time step, component,
-                                      Welch settings, correction, confidence, number of
-                                      snapshots/points and number of modes
-
-  `SPOD_spectrum.csv`                 Frequency, retained modal eigenvalues, total eigenvalue
-                                      sum, leading-mode confidence bounds and leading-mode
-                                      energy fraction
-
-  `SPOD_spectrum.png`                 Modal energy spectra, leading-mode confidence band and
-                                      sum of modal energies (PSD)
-
-  `SPOD_low_rank.png`                 Low-rank measure
-                                      (`\lambda`{=tex}\_1/`\sum`{=tex}\_k`\lambda`{=tex}\_k)
-                                      versus frequency
-
-  `SPOD_mode<k>_f<f>Hz.png`           Real part of mode `k` at a selected frequency
-  --------------------------------------------------------------------------------------------
+| File | Contents |
+|---|---|
+| `SPOD_modes.npy` | Complex SPOD modes, shape `[n_freq, N, n_modes]` |
+| `SPOD_mean.npy` | Removed temporal mean, shape `[N]` |
+| `SPOD_spectrum.npz` | `frequency`, `eigenvalues`, `eigenvalues_lower`, `eigenvalues_upper` and `weights` |
+| `SPOD_info.npz` | Grid dimensions, flattening order, time step, component, Welch settings, correction, confidence, number of snapshots/points and number of modes |
+| `SPOD_spectrum.csv` | Frequency, retained modal eigenvalues, total eigenvalue sum, leading-mode confidence bounds and leading-mode energy fraction |
+| `SPOD_spectrum.png` | Modal energy spectra, leading-mode confidence band and sum of modal energies (PSD) |
+| `SPOD_low_rank.png` | Low-rank measure $(\lambda_{1}/\sum_{k} / \lambda_{k})$ versus frequency |
+| `SPOD_mode<k>_f<f>Hz.png` | Real part of mode `k` at a selected frequency |
 
 The mode array is complex-valued. The plotted mode image shows its real
 part. When `replot` is called with an output directory, it also saves
@@ -507,117 +430,54 @@ print(model.out_dir)
 
 ### Constructor arguments
 
-  -----------------------------------------------------------------------
-  Argument                            Description
-  -----------------------------------------------------------------------
-  `source`                            Path to `.npz` or `.mat` input file
+| Argument | Description |
+|---|---|
+| `source` | Path to `.npz` or `.mat` input file |
+| `dt` | Time between snapshots [s], required and positive |
+| `component` | `U`, `V`, `W` or `Vmag`; default `U` |
+| `nfft` | Welch block length; default is automatically selected |
+| `novlp` | Overlap between blocks; default is 50% of `nfft` |
+| `window` | `hamming`, `hann` or `rect`; default `hamming` |
+| `correction` | `amplitude` or `energy`; default `amplitude` |
+| `num_modes` | Number of modes retained per frequency; default `4` in the Python API |
+| `confidence` | Confidence level for eigenvalue bounds; default `0.99` |
+| `ddof` | CSD normalization, `1` or `0`; default `1` |
+| `dx`, `dy` | Grid spacing; defaults `1.0` |
+| `weights` | Optional path to a `.npy` array of cell-area weights |
+| `dim` | Optional `(nx, ny)` grid dimensions |
+| `order` | `C` or `F` flattening order; default `C` |
+| `plot_freqs` | Optional list of frequencies [Hz] for mode plots |
+| `memory_limit` | Threshold in GB for storing Fourier realizations on disk; default `4.0` |
+| `target_dir` | Parent output directory; required when `save_results=True` |
+| `visualize` | Display figures interactively |
+| `save_results` | Save arrays, CSV and figures |
+| `dpi` | Saved figure resolution; default `300` |
+| `progress` | Show progress bars; default `True` |
 
-  `dt`                                Time between snapshots \[s\],
-                                      required and positive
-
-  `component`                         `U`, `V`, `W` or `Vmag`; default
-                                      `U`
-
-  `nfft`                              Welch block length; default is
-                                      automatically selected
-
-  `novlp`                             Overlap between blocks; default is
-                                      50% of `nfft`
-
-  `window`                            `hamming`, `hann` or `rect`;
-                                      default `hamming`
-
-  `correction`                        `amplitude` or `energy`; default
-                                      `amplitude`
-
-  `num_modes`                         Number of modes retained per
-                                      frequency; default `4` in the
-                                      Python API
-
-  `confidence`                        Confidence level for eigenvalue
-                                      bounds; default `0.99`
-
-  `ddof`                              CSD normalization, `1` or `0`;
-                                      default `1`
-
-  `dx`, `dy`                          Grid spacing; defaults `1.0`
-
-  `weights`                           Optional path to a `.npy` array of
-                                      cell-area weights
-
-  `dim`                               Optional `(nx, ny)` grid dimensions
-
-  `order`                             `C` or `F` flattening order;
-                                      default `C`
-
-  `plot_freqs`                        Optional list of frequencies \[Hz\]
-                                      for mode plots
-
-  `memory_limit`                      Threshold in GB for storing Fourier
-                                      realizations on disk; default `4.0`
-
-  `target_dir`                        Parent output directory; required
-                                      when `save_results=True`
-
-  `visualize`                         Display figures interactively
-
-  `save_results`                      Save arrays, CSV and figures
-
-  `dpi`                               Saved figure resolution; default
-                                      `300`
-
-  `progress`                          Show progress bars; default `True`
-  -----------------------------------------------------------------------
 
 ### Useful model attributes
 
 After `compute()` or `fit()` has run, the following attributes are
 available:
 
-  -----------------------------------------------------------------------
-  Attribute                           Description
-  -----------------------------------------------------------------------
-  `dim`                               Spatial grid dimensions, or `None`
-                                      if unavailable
-
-  `n_points`                          Number of flattened spatial points
-
-  `nt`                                Number of input snapshots
-
-  `nfft`                              Resolved Welch block length
-
-  `novlp`                             Resolved block overlap
-
-  `nblk`                              Number of Welch blocks
-
-  `nf`                                Number of non-negative frequency
-                                      bins
-
-  `freq`                              Frequency vector \[Hz\]
-
-  `mean`                              Removed temporal mean, shape `[N]`
-
-  `weights`                           Spatial weights used in the inner
-                                      product
-
-  `lam`                               SPOD eigenvalues, shape
-                                      `[n_freq, nblk]`
-
-  `lam_lo`, `lam_hi`                  Lower and upper eigenvalue
-                                      confidence bounds
-
-  `modes`                             Complex SPOD modes, shape
-                                      `[n_freq, N, num_modes]`
-
-  `parseval`                          Sum of all SPOD eigenvalues divided
-                                      by the weighted total variance
-
-  `a_w`                               Applied window correction factor
-
-  `out_dir`                           Output directory when saving is
-                                      enabled
-  -----------------------------------------------------------------------
-
+ | Attribute | Description |
+|---|---|
+| `dim` | Spatial grid dimensions, or `None` if unavailable |
+| `n_points` | Number of flattened spatial points |
+| `nt` | Number of input snapshots |
+| `nfft` | Resolved Welch block length |
+| `novlp` | Resolved block overlap |
+| `nblk` | Number of Welch blocks |
+| `nf` | Number of non-negative frequency bins |
+| `freq` | Frequency vector [Hz] |
+| `mean` | Removed temporal mean, shape `[N]` |
+| `weights` | Spatial weights used in the inner product |
+| `lam` | SPOD eigenvalues, shape `[n_freq, nblk]` |
+| `lam_lo`, `lam_hi` | Lower and upper eigenvalue confidence bounds |
+| `modes` | Complex SPOD modes, shape `[n_freq, N, num_modes]` |
+| `parseval` | Sum of all SPOD eigenvalues divided by the weighted total variance |
+| `correction (a_w)` | Applied window correction factor |
+| `out_dir` | Output directory when saving is enabled |
 The class provides `load_data()`, `_resolve_parameters()`, `compute()`,
 `plot_spectrum()`, `plot_modes()`, `fit()` and the static method
 `replot()`.
