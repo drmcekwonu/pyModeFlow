@@ -55,7 +55,7 @@ X_1 = X[:, :-1], \qquad X_2 = X[:, 1:],
 
 so that \(X_2 \approx A X_1\), where \(A\) is the unknown linear evolution operator.
 
-| step | formula | in `dmd` |
+| Step | Formula in `dmd` | Implementation |
 | --- | --- | --- |
 | snapshot pairs | \(X_1=X[:, :-1]\), \(X_2=X[:,1:]\) | Consecutive columns of the input matrix |
 | economy SVD | \(X_1=U S V^H\) | `numpy.linalg.svd(..., full_matrices=False)` |
@@ -343,8 +343,8 @@ After `compute()` or `fit()` has run, the principal results are available as att
 | `phi` | DMD modes, shape `[N, r]` |
 | `b` | Initial modal amplitudes |
 | `amp` | Amplitude measure `abs(b) * norm(phi, axis=0)` |
-| `growth` | Growth/decay rates, `real(omega)` [1/s] |
-| `freq` | Frequencies, `imag(omega) / (2*pi)` [Hz] |
+| `growth` | Growth/decay rates, `real(omega)` `[1/s]` |
+| `freq` | Frequencies, `imag(omega) / (2*pi)` `[Hz]` |
 | `t` | Time vector, including predicted times if requested |
 | `dynamics` | Complex modal dynamics, shape `[r, Nt + predict]` |
 | `out_dir` | Output directory when saving is enabled |

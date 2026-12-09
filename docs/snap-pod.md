@@ -161,34 +161,18 @@ number of modes and coefficients, even if fewer modes were requested for
 plotting. This allows the saved files to support a reconstruction at the
 selected energy rank.
 
-  -----------------------------------------------------------------------------------------------
-  step                    formula                                           implementation
-  -----------------------------------------------------------------------------------------------
-  mean removal            $X^{*}=X-\overline X$                             NaN-aware mean; saved as
-                                                                            `POD_mean.npy`
+| step | formula | implementation |
+| --- | --- | --- |
+| mean removal | $X^{*}=X-\overline X$ | NaN-aware mean; saved as `POD_mean.npy` |
+| correlation matrix | $C=X^{*T} X^{*}$ | Accumulated over spatial blocks |
+| eigenproblem | $CV=V\Lambda$ | `numpy.linalg.eigh` |
+| singular values | $s_i=\\sqrt{\\lambda_i}$ | Descending order; numerical rank threshold $10^{-3}s_1$ |
+| spatial modes | $\phi_i=X^{*}v_i/s_i$ | Orthonormal spatial modes |
+| coefficients | $a_i(t)=s_i v_i(t)$ | Saved as `POD_coefficients.npy` |
+| energy ratio | $E(r)=\sum_{i=1}^r\lambda_i/\sum_i\lambda_i$ | `--energy`, default `0.99` |
+| coefficient spectrum | Welch PSD of leading coefficients | Hann window, spectrum scaling |
 
-  correlation matrix      $C=X^{*T} X^{*}$                                  Accumulated 
-                                                                            over spatial blocks
-
-  eigenproblem            $CV=V\Lambda$                                     `numpy.linalg.eigh`
-
-  singular values         $s_i=\sqrt{\lambda_i}$                            Descending order;
-                                                                            numerical rank threshold
-                                                                            $10^{-3}s_1$
-
-  spatial modes           $\phi_i=X^{*}v_i/s_i$                             Orthonormal spatial
-                                                                            modes
-
-  coefficients            $a_i(t)=s_i v_i(t)$                               Saved as
-                                                                            `POD_coefficients.npy`
-
-  energy ratio            $E(r)=\sum_{i=1}^r\lambda_i/\sum_i\lambda_i$      `--energy`, default
-                                                                            `0.99`
-
-  coefficient spectrum    Welch PSD of leading coefficients                 Hann window, spectrum
-                                                                            scaling
-  -----------------------------------------------------------------------------------------------
-
+ 
 ## Choosing the analysis parameters
 
 -   **Time step (`dt`).** Supply the interval between snapshots in
@@ -219,27 +203,17 @@ selected energy rank.
 
 The power spectral density (PSD) of each plotted temporal coefficient is calculated using Welch's
 method with a Hann window, `scaling="spectrum"` and `nperseg=min(256, Nt)`. 
-The sampling frequency is (f_s=1/dt), and the
-Nyquist frequency is (1/(2dt)).
+The sampling frequency is ($f_{s}=1/dt$), and the
+Nyquist frequency is ($1/(2dt)$).
 
 ## Commands
 
-  -----------------------------------------------------------------------
-  command                             purpose
-  ----------------------------------- -----------------------------------
-  `snap-pod save`                     Run Snapshot POD and save arrays,
-                                      CSV files and figures
-
-  `snap-pod preview`                  Run the analysis and display
-                                      figures without writing result
-                                      files
-
-  `snap-pod replot`                   Plot modes from a previously saved
-                                      `POD_modes.npy`
-
-  `snap-pod reconstruct`              Rebuild the data from saved modes,
-                                      coefficients and mean
-  -----------------------------------------------------------------------
+| command | purpose |
+| --- | --- |
+| `snap-pod save` | Run Snapshot POD and save arrays, CSV files and figures |
+| `snap-pod preview` | Run the analysis and display figures without writing result files |
+| `snap-pod replot` | Plot modes from a previously saved `POD_modes.npy` |
+| `snap-pod reconstruct` | Rebuild the data from saved modes, coefficients and mean |
 
 ### 1. Save a Snapshot POD analysis
 
@@ -348,141 +322,75 @@ the input component layout.
 
 The `save` and `preview` commands share the following analysis options:
 
-  -----------------------------------------------------------------------
-  option                              description
-  ----------------------------------- -----------------------------------
-  `-i`, `--input`, `--input-dir`      Required `.npz` or `.mat` input
-                                      file
-
-  `-c`, `--component`                 `U`, `V`, `W` or `Vmag`; default
-                                      `U`
-
-  `-t`, `--dt`                        Required time step between
-                                      snapshots \[s\]
-
-  `-m`, `--num-modes`                 Number of modes to plot; default
-                                      `4`
-
-  `-e`, `--energy`                    Energy target for optimal rank;
-                                      default `0.99`
-
-  `-d`, `--dim NX NY`                 Grid dimensions; required if the
-                                      file has no `dim`
-
-  `-ord`, `--order`                   `C` or `F` flattening order;
-                                      default `C`
-
-  `-cb`, `--cbar-limit VMIN VMAX`     Optional colour-bar limits
-
-  `--no-progress`                     Disable progress bars
-  -----------------------------------------------------------------------
+ 
+ | option    |   description |
+ | --- | --- |
+ |`-i`, `--input`, `--input-dir`  |    Required `.npz` or `.mat` input file |
+ |`-c`, `--component` | `U`, `V`, `W` or `Vmag`; default `U` |
+ |`-t`, `--dt` |  Required time step between snapshots `[s]` |
+ |`-m`, `--num-modes` | Number of modes to plot; default `4` |
+ |`-e`, `--energy`  | Energy target for optimal rank; default `0.99` |
+ | `-d`, `--dim NX NY` | Grid dimensions; required if the file has no `dim` |
+ | `-ord`, `--order` | `C` or `F` flattening order; default `C` |
+ |`-cb`, `--cbar-limit VMIN VMAX` | Optional colour-bar limits |
+ |`--no-progress` | Disable progress bars |
 
 Additional `save` options:
 
-  option                 description
-  ---------------------- ----------------------------------------
-  `-o`, `--output-dir`   Required output root directory
-  `--dpi`                Saved figure resolution; default `300`
-  `--show`               Also display figures while saving
+  | option  | description |
+  | --- | --- |
+  | `-o`, `--output-dir` |  Required output root directory |
+  | `--dpi` | Saved figure resolution; default `300` |
+  |`--show` | Also display figures while saving |
 
 Additional `replot` options:
 
-  -----------------------------------------------------------------------
-  option                              description
-  ----------------------------------- -----------------------------------
-  `-p`, `--path`                      Required path to `POD_modes.npy`
-
-  `-m`, `--num-modes`                 Number of modes to plot; defaults
-                                      to all saved modes
-
-  `-d`, `--dim NX NY`                 Optional grid dimensions
-
-  `-ord`, `--order`                   Flattening order for plotting;
-                                      default `C`
-
-  `-cb`, `--cbar-limit VMIN VMAX`     Optional colour-bar limits
-
-  `-o`, `--output-dir`                Output directory for figures;
-                                      otherwise figures are displayed
-
-  `--dpi`                             Figure resolution; default `300`
-
-  `--show`                            Display figures even when saving
-  -----------------------------------------------------------------------
+  
+  | option   |  description |
+  | --- | --- |
+  |`-p`, `--path` | Required path to `POD_modes.npy` |
+  |`-m`, `--num-modes`  |  Number of modes to plot; defaults to all saved modes |
+  |`-d`, `--dim NX NY`  |  Optional grid dimensions |
+  |`-ord`, `--order`    |  Flattening order for plotting; default `C` |
+  |`-cb`, `--cbar-limit VMIN VMAX` | Optional colour-bar limits | 
+  |`-o`, `--output-dir` | Output directory for figures; otherwise figures are displayed |
+  |`--dpi`  | Figure resolution; default `300` |
+  |`--show` | Display figures even when saving |
 
 Additional `reconstruct` options:
 
-  -----------------------------------------------------------------------
-  option                              description
-  ----------------------------------- -----------------------------------
-  `-p`, `--modes-path`                Required path to `POD_modes.npy`
-
-  `-c`, `--coeffs-path`               Path to `POD_coefficients.npy`;
-                                      defaults to the same directory
-
-  `-mu`, `--mean-path`                Path to `POD_mean.npy`; defaults to
-                                      the same directory
-
-  `--no-mean`                         Do not add the mean back
-
-  `-r`, `--rank`                      Number of leading modes to use;
-                                      defaults to all saved modes
-
-  `-o`, `--output`                    Output `.npy` file; defaults to
-                                      `reconstructed_rank<k>.npy` beside
-                                      the modes
-
-  `-ch`, `--chunk`                    Number of snapshots reconstructed
-                                      per block; default `32`
-
-  `--no-progress`                     Disable progress bars
-  -----------------------------------------------------------------------
+ 
+ | option  |  description |
+ | --- | --- |
+ |`-p`, `--modes-path`  |  Required path to `POD_modes.npy` |
+ |`-c`, `--coeffs-path` |  Path to `POD_coefficients.npy`; defaults to the same directory | 
+ |`-mu`, `--mean-path`  |  Path to `POD_mean.npy`; defaults to the same directory |
+ |`--no-mean`  |  Do not add the mean back |
+ |`-r`, `--rank` | Number of leading modes to use; defaults to all saved modes |
+ |`-o`, `--output` | Output `.npy` file; defaults to `reconstructed_rank<k>.npy` beside the modes |
+ |`-ch`, `--chunk` | Number of snapshots reconstructed per block; default `32` |
+ |`--no-progress`  | Disable progress bars |
 
 ## Output files
 
 The `save` command writes the following files into the component result
 directory:
 
-  -----------------------------------------------------------------------
-  file                                contents
-  ----------------------------------- -----------------------------------
-  `POD_modes.npy`                     Spatial POD modes, shape `[N, K]`,
-                                      with modes in columns
+| file | contents |
+| --- | --- |
+| `POD_modes.npy` | Spatial POD modes, shape `[N, K]`, with modes in columns |
+| `POD_coefficients.npy` | Temporal coefficients, shape `[K, Nt]` |
+| `POD_mean.npy` | Removed temporal mean, shape `[N]` |
+| `POD_info.npz` | Grid dimensions, flattening order, time step, component, optimal rank and number of snapshots |
+| `mode_energies.csv` | Mode index, normalized singular-value percentage and cumulative energy ratio |
+| `mode_<i>.png` | Spatial image of mode `i` |
+| `POD_coefficients.png` | Temporal coefficient histories for the plotted modes |
+| `energy_ratio.png` | Cumulative energy ratio and indicated optimal rank |
+| `POD_energies.png` | Normalized singular values plotted against mode number |
+| `PSD.png` | Welch PSD of the plotted temporal coefficients |
+| `psd_result_mode_<i>.csv` | PSD and frequency values for coefficient `i` |
+| `reconstructed_snapshot.png` | Visual comparison of the first raw snapshot and its optimal-rank reconstruction |
 
-  `POD_coefficients.npy`              Temporal coefficients, shape
-                                      `[K, Nt]`
-
-  `POD_mean.npy`                      Removed temporal mean, shape `[N]`
-
-  `POD_info.npz`                      Grid dimensions, flattening order,
-                                      time step, component, optimal rank
-                                      and number of snapshots
-
-  `mode_energies.csv`                 Mode index, normalized
-                                      singular-value percentage and
-                                      cumulative energy ratio
-
-  `mode_<i>.png`                      Spatial image of mode `i`
-
-  `POD_coefficients.png`              Temporal coefficient histories for
-                                      the plotted modes
-
-  `energy_ratio.png`                  Cumulative energy ratio and
-                                      indicated optimal rank
-
-  `POD_energies.png`                  Normalized singular values plotted
-                                      against mode number
-
-  `PSD.png`                           Welch PSD of the plotted temporal
-                                      coefficients
-
-  `psd_result_mode_<i>.csv`           PSD and frequency values for
-                                      coefficient `i`
-
-  `reconstructed_snapshot.png`        Visual comparison of the first raw
-                                      snapshot and its optimal-rank
-                                      reconstruction
-  -----------------------------------------------------------------------
 
 `POD_modes.npy` and `POD_coefficients.npy` contain at least the
 optimal-rank number of modes when saving is enabled. If more modes were
@@ -541,81 +449,42 @@ print("Optimal rank:", model.r)
 
 ### Constructor arguments
 
-  -----------------------------------------------------------------------
-  argument                            description
-  ----------------------------------- -----------------------------------
-  `source`                            Path to `.npz` or `.mat` input file
+| argument | description |
+| --- | --- |
+| `source` | Path to `.npz` or `.mat` input file |
+| `dt` | Time between snapshots `[s]`, required and positive |
+| `component` | `U`, `V`, `W` or `Vmag`; default `U` |
+| `num_modes` | Number of leading modes to plot; default `4` |
+| `energy` | Cumulative energy target for optimal rank; default `0.99` |
+| `dim` | Optional `(nx, ny)` dimensions; overrides file metadata |
+| `order` | `C` or `F` flattening order; default `C` |
+| `clim` | Optional `(vmin, vmax)` colour limits for mode plots |
+| `target_dir` | Parent output directory; required when `save_results=True` |
+| `visualize` | Display figures interactively |
+| `save_results` | Save arrays, CSV files and figures |
+| `dpi` | Saved figure resolution; default `300` |
+| `progress` | Show progress bars; default `True` |
 
-  `dt`                                Time between snapshots \[s\],
-                                      required and positive
 
-  `component`                         `U`, `V`, `W` or `Vmag`; default
-                                      `U`
-
-  `num_modes`                         Number of leading modes to plot;
-                                      default `4`
-
-  `energy`                            Cumulative energy target for
-                                      optimal rank; default `0.99`
-
-  `dim`                               Optional `(nx, ny)` dimensions;
-                                      overrides file metadata
-
-  `order`                             `C` or `F` flattening order;
-                                      default `C`
-
-  `clim`                              Optional `(vmin, vmax)` colour
-                                      limits for mode plots
-
-  `target_dir`                        Parent output directory; required
-                                      when `save_results=True`
-
-  `visualize`                         Display figures interactively
-
-  `save_results`                      Save arrays, CSV files and figures
-
-  `dpi`                               Saved figure resolution; default
-                                      `300`
-
-  `progress`                          Show progress bars; default `True`
-  -----------------------------------------------------------------------
-
-### Useful model attributes
+### Useful attributes
 
 After `compute()` or `fit()` has run, the following attributes are
 available:
 
-  -----------------------------------------------------------------------
-  attribute                           description
-  ----------------------------------- -----------------------------------
-  `dim`                               Spatial dimensions `(nx, ny)`
+| attribute | description |
+| --- | --- |
+| `dim` | Spatial dimensions `(nx, ny)` |
+| `nt` | Number of input snapshots |
+| `mean` | Removed temporal mean, shape `[N]` |
+| `s` | Retained singular values |
+| `Vt` | Transposed temporal eigenvectors for the retained numerical rank |
+| `energy_ratio` | Cumulative energy ratio |
+| `r` | Optimal rank for the requested energy target |
+| `m` | Number of modes selected for plotting |
+| `modes` | Spatial modes, stored internally as `[K, N]` |
+| `coeffs` | Temporal coefficients, shape `[K, Nt]` |
+| `out_dir` | Output directory when saving is enabled |
 
-  `nt`                                Number of input snapshots
-
-  `mean`                              Removed temporal mean, shape `[N]`
-
-  `s`                                 Retained singular values
-
-  `Vt`                                Transposed temporal eigenvectors
-                                      for the retained numerical rank
-
-  `energy_ratio`                      Cumulative energy ratio
-
-  `r`                                 Optimal rank for the requested
-                                      energy target
-
-  `m`                                 Number of modes selected for
-                                      plotting
-
-  `modes`                             Spatial modes, stored internally as
-                                      `[K, N]`
-
-  `coeffs`                            Temporal coefficients, shape
-                                      `[K, Nt]`
-
-  `out_dir`                           Output directory when saving is
-                                      enabled
-  -----------------------------------------------------------------------
 
 The class provides `load_data()`, `compute()`, `plot_energy()`,
 `plot_modes()`, `plot_coefficients()`, `plot_psd()`,
@@ -683,7 +552,7 @@ requiring the full reconstructed matrix in memory.
 -   The number of plotted modes is separate from the optimal energy
     rank.
 -   The numerical rank is limited by the singular-value threshold
-    (10\^{-3}s_1).
+    ($10^{-3}s_1$).
 -   NaNs are handled using a NaN-aware mean; after mean removal, missing
     fluctuation values are set to zero. This permits computation but
     does not replace a physically justified missing-data treatment.
