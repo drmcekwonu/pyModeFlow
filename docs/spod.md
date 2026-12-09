@@ -478,6 +478,8 @@ available:
 | `parseval` | Sum of all SPOD eigenvalues divided by the weighted total variance |
 | `correction (a_w)` | Applied window correction factor |
 | `out_dir` | Output directory when saving is enabled |
+
+
 The class provides `load_data()`, `_resolve_parameters()`, `compute()`,
 `plot_spectrum()`, `plot_modes()`, `fit()` and the static method
 `replot()`.
