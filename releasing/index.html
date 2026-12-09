@@ -830,9 +830,9 @@
 <ol>
 <li><strong>GitHub repository.</strong> Replace the placeholder user name everywhere, then push:</li>
 </ol>
-<pre><code class="language-bash">   grep -rl drmcekwonu . | xargs sed -i 's/drmcekwonu/&lt;drmcekwonu&gt;/g'
+<pre><code class="language-bash">   grep -rl GITHUB-USERNAME . | xargs sed -i 's/GITHUB-USERNAME/&lt;GITHUB-USERNAME&gt;/g'
    git init -b main &amp;&amp; git add . &amp;&amp; git commit -m &quot;Initial commit&quot;
-   git remote add origin git@github.com:&lt;drmcekwonu&gt;/pyModeFlow.git
+   git remote add origin git@github.com:&lt;GITHUB-USERNAME&gt;/pyModeFlow.git
    git push -u origin main
    git tag v0.1.0 &amp;&amp; git push origin v0.1.0        # first release (see below)
 </code></pre>
