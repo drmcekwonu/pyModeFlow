@@ -537,5 +537,4 @@ least two complete Welch blocks.
 ## Reference
 
 -   P. J. Schmidt and C. Colonius, "Guide to Spectral Proper Orthogonal
-    Decomposition," *AIAA Journal*, 58(3), 1023--1033 (2020).
-    https://doi.org/10.2514/1.J058809
+    Decomposition," *AIAA Journal*, 58(3), 1023--1033 (2020). [Download paper](https://doi.org/10.2514/1.J058809)
