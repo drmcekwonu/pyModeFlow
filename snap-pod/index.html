@@ -720,10 +720,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#useful-model-attributes" class="md-nav__link">
+  <a href="#useful-attributes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Useful model attributes
+        Useful attributes
       
     </span>
   </a>
@@ -1176,10 +1176,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#useful-model-attributes" class="md-nav__link">
+  <a href="#useful-attributes" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Useful model attributes
+        Useful attributes
       
     </span>
   </a>
@@ -1370,26 +1370,57 @@ number of modes plotted is controlled separately by <code>num_modes</code>.</p>
 number of modes and coefficients, even if fewer modes were requested for
 plotting. This allows the saved files to support a reconstruction at the
 selected energy rank.</p>
-<hr />
-<p>step                    formula                                           implementation</p>
-<hr />
-<p>mean removal            <span class="arithmatex">\(X^{*}=X-\overline X\)</span>                             NaN-aware mean; saved as
-                                                                            <code>POD_mean.npy</code></p>
-<p>correlation matrix      <span class="arithmatex">\(C=X^{*T} X^{*}\)</span>                                  Accumulated 
-                                                                            over spatial blocks</p>
-<p>eigenproblem            <span class="arithmatex">\(CV=V\Lambda\)</span>                                     <code>numpy.linalg.eigh</code></p>
-<p>singular values         <span class="arithmatex">\(s_i=\sqrt{\lambda_i}\)</span>                            Descending order;
-                                                                            numerical rank threshold
-                                                                            <span class="arithmatex">\(10^{-3}s_1\)</span></p>
-<p>spatial modes           <span class="arithmatex">\(\phi_i=X^{*}v_i/s_i\)</span>                             Orthonormal spatial
-                                                                            modes</p>
-<p>coefficients            <span class="arithmatex">\(a_i(t)=s_i v_i(t)\)</span>                               Saved as
-                                                                            <code>POD_coefficients.npy</code></p>
-<p>energy ratio            <span class="arithmatex">\(E(r)=\sum_{i=1}^r\lambda_i/\sum_i\lambda_i\)</span>      <code>--energy</code>, default
-                                                                            <code>0.99</code></p>
-<p>coefficient spectrum    Welch PSD of leading coefficients                 Hann window, spectrum
-                                                                            scaling</p>
-<hr />
+<table>
+<thead>
+<tr>
+<th>step</th>
+<th>formula</th>
+<th>implementation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>mean removal</td>
+<td><span class="arithmatex">\(X^{*}=X-\overline X\)</span></td>
+<td>NaN-aware mean; saved as <code>POD_mean.npy</code></td>
+</tr>
+<tr>
+<td>correlation matrix</td>
+<td><span class="arithmatex">\(C=X^{*T} X^{*}\)</span></td>
+<td>Accumulated over spatial blocks</td>
+</tr>
+<tr>
+<td>eigenproblem</td>
+<td><span class="arithmatex">\(CV=V\Lambda\)</span></td>
+<td><code>numpy.linalg.eigh</code></td>
+</tr>
+<tr>
+<td>singular values</td>
+<td><span class="arithmatex">\(s_i=\\sqrt{\\lambda_i}\)</span></td>
+<td>Descending order; numerical rank threshold <span class="arithmatex">\(10^{-3}s_1\)</span></td>
+</tr>
+<tr>
+<td>spatial modes</td>
+<td><span class="arithmatex">\(\phi_i=X^{*}v_i/s_i\)</span></td>
+<td>Orthonormal spatial modes</td>
+</tr>
+<tr>
+<td>coefficients</td>
+<td><span class="arithmatex">\(a_i(t)=s_i v_i(t)\)</span></td>
+<td>Saved as <code>POD_coefficients.npy</code></td>
+</tr>
+<tr>
+<td>energy ratio</td>
+<td><span class="arithmatex">\(E(r)=\sum_{i=1}^r\lambda_i/\sum_i\lambda_i\)</span></td>
+<td><code>--energy</code>, default <code>0.99</code></td>
+</tr>
+<tr>
+<td>coefficient spectrum</td>
+<td>Welch PSD of leading coefficients</td>
+<td>Hann window, spectrum scaling</td>
+</tr>
+</tbody>
+</table>
 <h2 id="choosing-the-analysis-parameters">Choosing the analysis parameters</h2>
 <ul>
 <li><strong>Time step (<code>dt</code>).</strong> Supply the interval between snapshots in
@@ -1420,22 +1451,35 @@ selected energy rank.</p>
 </ul>
 <p>The power spectral density (PSD) of each plotted temporal coefficient is calculated using Welch's
 method with a Hann window, <code>scaling="spectrum"</code> and <code>nperseg=min(256, Nt)</code>. 
-The sampling frequency is (f_s=1/dt), and the
-Nyquist frequency is (1/(2dt)).</p>
+The sampling frequency is (<span class="arithmatex">\(f_{s}=1/dt\)</span>), and the
+Nyquist frequency is (<span class="arithmatex">\(1/(2dt)\)</span>).</p>
 <h2 id="commands">Commands</h2>
-<hr />
-<p>command                             purpose</p>
-<hr />
-<p><code>snap-pod save</code>                     Run Snapshot POD and save arrays,
-                                      CSV files and figures</p>
-<p><code>snap-pod preview</code>                  Run the analysis and display
-                                      figures without writing result
-                                      files</p>
-<p><code>snap-pod replot</code>                   Plot modes from a previously saved
-                                      <code>POD_modes.npy</code></p>
-<p><code>snap-pod reconstruct</code>              Rebuild the data from saved modes,
-                                      coefficients and mean</p>
-<hr />
+<table>
+<thead>
+<tr>
+<th>command</th>
+<th>purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>snap-pod save</code></td>
+<td>Run Snapshot POD and save arrays, CSV files and figures</td>
+</tr>
+<tr>
+<td><code>snap-pod preview</code></td>
+<td>Run the analysis and display figures without writing result files</td>
+</tr>
+<tr>
+<td><code>snap-pod replot</code></td>
+<td>Plot modes from a previously saved <code>POD_modes.npy</code></td>
+</tr>
+<tr>
+<td><code>snap-pod reconstruct</code></td>
+<td>Rebuild the data from saved modes, coefficients and mean</td>
+</tr>
+</tbody>
+</table>
 <h3 id="1-save-a-snapshot-pod-analysis">1. Save a Snapshot POD analysis</h3>
 <pre><code class="language-bash">python -m snap-pod save -i piv_data.npz -c U -o ./results -t 0.002 -m 6
 </code></pre>
@@ -1494,99 +1538,222 @@ memory-mapped <code>.npy</code> file. Its array layout is <code>[nx * ny, Nt]</c
 the input component layout.</p>
 <h2 id="command-line-options">Command-line options</h2>
 <p>The <code>save</code> and <code>preview</code> commands share the following analysis options:</p>
-<hr />
-<p>option                              description</p>
-<hr />
-<p><code>-i</code>, <code>--input</code>, <code>--input-dir</code>      Required <code>.npz</code> or <code>.mat</code> input
-                                      file</p>
-<p><code>-c</code>, <code>--component</code>                 <code>U</code>, <code>V</code>, <code>W</code> or <code>Vmag</code>; default
-                                      <code>U</code></p>
-<p><code>-t</code>, <code>--dt</code>                        Required time step between
-                                      snapshots [s]</p>
-<p><code>-m</code>, <code>--num-modes</code>                 Number of modes to plot; default
-                                      <code>4</code></p>
-<p><code>-e</code>, <code>--energy</code>                    Energy target for optimal rank;
-                                      default <code>0.99</code></p>
-<p><code>-d</code>, <code>--dim NX NY</code>                 Grid dimensions; required if the
-                                      file has no <code>dim</code></p>
-<p><code>-ord</code>, <code>--order</code>                   <code>C</code> or <code>F</code> flattening order;
-                                      default <code>C</code></p>
-<p><code>-cb</code>, <code>--cbar-limit VMIN VMAX</code>     Optional colour-bar limits</p>
-<p><code>--no-progress</code>                     Disable progress bars</p>
-<hr />
+<table>
+<thead>
+<tr>
+<th>option</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-i</code>, <code>--input</code>, <code>--input-dir</code></td>
+<td>Required <code>.npz</code> or <code>.mat</code> input file</td>
+</tr>
+<tr>
+<td><code>-c</code>, <code>--component</code></td>
+<td><code>U</code>, <code>V</code>, <code>W</code> or <code>Vmag</code>; default <code>U</code></td>
+</tr>
+<tr>
+<td><code>-t</code>, <code>--dt</code></td>
+<td>Required time step between snapshots <code>[s]</code></td>
+</tr>
+<tr>
+<td><code>-m</code>, <code>--num-modes</code></td>
+<td>Number of modes to plot; default <code>4</code></td>
+</tr>
+<tr>
+<td><code>-e</code>, <code>--energy</code></td>
+<td>Energy target for optimal rank; default <code>0.99</code></td>
+</tr>
+<tr>
+<td><code>-d</code>, <code>--dim NX NY</code></td>
+<td>Grid dimensions; required if the file has no <code>dim</code></td>
+</tr>
+<tr>
+<td><code>-ord</code>, <code>--order</code></td>
+<td><code>C</code> or <code>F</code> flattening order; default <code>C</code></td>
+</tr>
+<tr>
+<td><code>-cb</code>, <code>--cbar-limit VMIN VMAX</code></td>
+<td>Optional colour-bar limits</td>
+</tr>
+<tr>
+<td><code>--no-progress</code></td>
+<td>Disable progress bars</td>
+</tr>
+</tbody>
+</table>
 <p>Additional <code>save</code> options:</p>
-<p>option                 description</p>
-<hr />
-<p><code>-o</code>, <code>--output-dir</code>   Required output root directory
-  <code>--dpi</code>                Saved figure resolution; default <code>300</code>
-  <code>--show</code>               Also display figures while saving</p>
+<table>
+<thead>
+<tr>
+<th>option</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-o</code>, <code>--output-dir</code></td>
+<td>Required output root directory</td>
+</tr>
+<tr>
+<td><code>--dpi</code></td>
+<td>Saved figure resolution; default <code>300</code></td>
+</tr>
+<tr>
+<td><code>--show</code></td>
+<td>Also display figures while saving</td>
+</tr>
+</tbody>
+</table>
 <p>Additional <code>replot</code> options:</p>
-<hr />
-<p>option                              description</p>
-<hr />
-<p><code>-p</code>, <code>--path</code>                      Required path to <code>POD_modes.npy</code></p>
-<p><code>-m</code>, <code>--num-modes</code>                 Number of modes to plot; defaults
-                                      to all saved modes</p>
-<p><code>-d</code>, <code>--dim NX NY</code>                 Optional grid dimensions</p>
-<p><code>-ord</code>, <code>--order</code>                   Flattening order for plotting;
-                                      default <code>C</code></p>
-<p><code>-cb</code>, <code>--cbar-limit VMIN VMAX</code>     Optional colour-bar limits</p>
-<p><code>-o</code>, <code>--output-dir</code>                Output directory for figures;
-                                      otherwise figures are displayed</p>
-<p><code>--dpi</code>                             Figure resolution; default <code>300</code></p>
-<p><code>--show</code>                            Display figures even when saving</p>
-<hr />
+<table>
+<thead>
+<tr>
+<th>option</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-p</code>, <code>--path</code></td>
+<td>Required path to <code>POD_modes.npy</code></td>
+</tr>
+<tr>
+<td><code>-m</code>, <code>--num-modes</code></td>
+<td>Number of modes to plot; defaults to all saved modes</td>
+</tr>
+<tr>
+<td><code>-d</code>, <code>--dim NX NY</code></td>
+<td>Optional grid dimensions</td>
+</tr>
+<tr>
+<td><code>-ord</code>, <code>--order</code></td>
+<td>Flattening order for plotting; default <code>C</code></td>
+</tr>
+<tr>
+<td><code>-cb</code>, <code>--cbar-limit VMIN VMAX</code></td>
+<td>Optional colour-bar limits</td>
+</tr>
+<tr>
+<td><code>-o</code>, <code>--output-dir</code></td>
+<td>Output directory for figures; otherwise figures are displayed</td>
+</tr>
+<tr>
+<td><code>--dpi</code></td>
+<td>Figure resolution; default <code>300</code></td>
+</tr>
+<tr>
+<td><code>--show</code></td>
+<td>Display figures even when saving</td>
+</tr>
+</tbody>
+</table>
 <p>Additional <code>reconstruct</code> options:</p>
-<hr />
-<p>option                              description</p>
-<hr />
-<p><code>-p</code>, <code>--modes-path</code>                Required path to <code>POD_modes.npy</code></p>
-<p><code>-c</code>, <code>--coeffs-path</code>               Path to <code>POD_coefficients.npy</code>;
-                                      defaults to the same directory</p>
-<p><code>-mu</code>, <code>--mean-path</code>                Path to <code>POD_mean.npy</code>; defaults to
-                                      the same directory</p>
-<p><code>--no-mean</code>                         Do not add the mean back</p>
-<p><code>-r</code>, <code>--rank</code>                      Number of leading modes to use;
-                                      defaults to all saved modes</p>
-<p><code>-o</code>, <code>--output</code>                    Output <code>.npy</code> file; defaults to
-                                      <code>reconstructed_rank&lt;k&gt;.npy</code> beside
-                                      the modes</p>
-<p><code>-ch</code>, <code>--chunk</code>                    Number of snapshots reconstructed
-                                      per block; default <code>32</code></p>
-<p><code>--no-progress</code>                     Disable progress bars</p>
-<hr />
+<table>
+<thead>
+<tr>
+<th>option</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-p</code>, <code>--modes-path</code></td>
+<td>Required path to <code>POD_modes.npy</code></td>
+</tr>
+<tr>
+<td><code>-c</code>, <code>--coeffs-path</code></td>
+<td>Path to <code>POD_coefficients.npy</code>; defaults to the same directory</td>
+</tr>
+<tr>
+<td><code>-mu</code>, <code>--mean-path</code></td>
+<td>Path to <code>POD_mean.npy</code>; defaults to the same directory</td>
+</tr>
+<tr>
+<td><code>--no-mean</code></td>
+<td>Do not add the mean back</td>
+</tr>
+<tr>
+<td><code>-r</code>, <code>--rank</code></td>
+<td>Number of leading modes to use; defaults to all saved modes</td>
+</tr>
+<tr>
+<td><code>-o</code>, <code>--output</code></td>
+<td>Output <code>.npy</code> file; defaults to <code>reconstructed_rank&lt;k&gt;.npy</code> beside the modes</td>
+</tr>
+<tr>
+<td><code>-ch</code>, <code>--chunk</code></td>
+<td>Number of snapshots reconstructed per block; default <code>32</code></td>
+</tr>
+<tr>
+<td><code>--no-progress</code></td>
+<td>Disable progress bars</td>
+</tr>
+</tbody>
+</table>
 <h2 id="output-files">Output files</h2>
 <p>The <code>save</code> command writes the following files into the component result
 directory:</p>
-<hr />
-<p>file                                contents</p>
-<hr />
-<p><code>POD_modes.npy</code>                     Spatial POD modes, shape <code>[N, K]</code>,
-                                      with modes in columns</p>
-<p><code>POD_coefficients.npy</code>              Temporal coefficients, shape
-                                      <code>[K, Nt]</code></p>
-<p><code>POD_mean.npy</code>                      Removed temporal mean, shape <code>[N]</code></p>
-<p><code>POD_info.npz</code>                      Grid dimensions, flattening order,
-                                      time step, component, optimal rank
-                                      and number of snapshots</p>
-<p><code>mode_energies.csv</code>                 Mode index, normalized
-                                      singular-value percentage and
-                                      cumulative energy ratio</p>
-<p><code>mode_&lt;i&gt;.png</code>                      Spatial image of mode <code>i</code></p>
-<p><code>POD_coefficients.png</code>              Temporal coefficient histories for
-                                      the plotted modes</p>
-<p><code>energy_ratio.png</code>                  Cumulative energy ratio and
-                                      indicated optimal rank</p>
-<p><code>POD_energies.png</code>                  Normalized singular values plotted
-                                      against mode number</p>
-<p><code>PSD.png</code>                           Welch PSD of the plotted temporal
-                                      coefficients</p>
-<p><code>psd_result_mode_&lt;i&gt;.csv</code>           PSD and frequency values for
-                                      coefficient <code>i</code></p>
-<p><code>reconstructed_snapshot.png</code>        Visual comparison of the first raw
-                                      snapshot and its optimal-rank
-                                      reconstruction</p>
-<hr />
+<table>
+<thead>
+<tr>
+<th>file</th>
+<th>contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POD_modes.npy</code></td>
+<td>Spatial POD modes, shape <code>[N, K]</code>, with modes in columns</td>
+</tr>
+<tr>
+<td><code>POD_coefficients.npy</code></td>
+<td>Temporal coefficients, shape <code>[K, Nt]</code></td>
+</tr>
+<tr>
+<td><code>POD_mean.npy</code></td>
+<td>Removed temporal mean, shape <code>[N]</code></td>
+</tr>
+<tr>
+<td><code>POD_info.npz</code></td>
+<td>Grid dimensions, flattening order, time step, component, optimal rank and number of snapshots</td>
+</tr>
+<tr>
+<td><code>mode_energies.csv</code></td>
+<td>Mode index, normalized singular-value percentage and cumulative energy ratio</td>
+</tr>
+<tr>
+<td><code>mode_&lt;i&gt;.png</code></td>
+<td>Spatial image of mode <code>i</code></td>
+</tr>
+<tr>
+<td><code>POD_coefficients.png</code></td>
+<td>Temporal coefficient histories for the plotted modes</td>
+</tr>
+<tr>
+<td><code>energy_ratio.png</code></td>
+<td>Cumulative energy ratio and indicated optimal rank</td>
+</tr>
+<tr>
+<td><code>POD_energies.png</code></td>
+<td>Normalized singular values plotted against mode number</td>
+</tr>
+<tr>
+<td><code>PSD.png</code></td>
+<td>Welch PSD of the plotted temporal coefficients</td>
+</tr>
+<tr>
+<td><code>psd_result_mode_&lt;i&gt;.csv</code></td>
+<td>PSD and frequency values for coefficient <code>i</code></td>
+</tr>
+<tr>
+<td><code>reconstructed_snapshot.png</code></td>
+<td>Visual comparison of the first raw snapshot and its optimal-rank reconstruction</td>
+</tr>
+</tbody>
+</table>
 <p><code>POD_modes.npy</code> and <code>POD_coefficients.npy</code> contain at least the
 optimal-rank number of modes when saving is enabled. If more modes were
 requested for plotting than the optimal rank, the larger requested
@@ -1633,56 +1800,125 @@ print(model.out_dir)
 print(&quot;Optimal rank:&quot;, model.r)
 </code></pre>
 <h3 id="constructor-arguments">Constructor arguments</h3>
-<hr />
-<p>argument                            description</p>
-<hr />
-<p><code>source</code>                            Path to <code>.npz</code> or <code>.mat</code> input file</p>
-<p><code>dt</code>                                Time between snapshots [s],
-                                      required and positive</p>
-<p><code>component</code>                         <code>U</code>, <code>V</code>, <code>W</code> or <code>Vmag</code>; default
-                                      <code>U</code></p>
-<p><code>num_modes</code>                         Number of leading modes to plot;
-                                      default <code>4</code></p>
-<p><code>energy</code>                            Cumulative energy target for
-                                      optimal rank; default <code>0.99</code></p>
-<p><code>dim</code>                               Optional <code>(nx, ny)</code> dimensions;
-                                      overrides file metadata</p>
-<p><code>order</code>                             <code>C</code> or <code>F</code> flattening order;
-                                      default <code>C</code></p>
-<p><code>clim</code>                              Optional <code>(vmin, vmax)</code> colour
-                                      limits for mode plots</p>
-<p><code>target_dir</code>                        Parent output directory; required
-                                      when <code>save_results=True</code></p>
-<p><code>visualize</code>                         Display figures interactively</p>
-<p><code>save_results</code>                      Save arrays, CSV files and figures</p>
-<p><code>dpi</code>                               Saved figure resolution; default
-                                      <code>300</code></p>
-<p><code>progress</code>                          Show progress bars; default <code>True</code></p>
-<hr />
-<h3 id="useful-model-attributes">Useful model attributes</h3>
+<table>
+<thead>
+<tr>
+<th>argument</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>source</code></td>
+<td>Path to <code>.npz</code> or <code>.mat</code> input file</td>
+</tr>
+<tr>
+<td><code>dt</code></td>
+<td>Time between snapshots <code>[s]</code>, required and positive</td>
+</tr>
+<tr>
+<td><code>component</code></td>
+<td><code>U</code>, <code>V</code>, <code>W</code> or <code>Vmag</code>; default <code>U</code></td>
+</tr>
+<tr>
+<td><code>num_modes</code></td>
+<td>Number of leading modes to plot; default <code>4</code></td>
+</tr>
+<tr>
+<td><code>energy</code></td>
+<td>Cumulative energy target for optimal rank; default <code>0.99</code></td>
+</tr>
+<tr>
+<td><code>dim</code></td>
+<td>Optional <code>(nx, ny)</code> dimensions; overrides file metadata</td>
+</tr>
+<tr>
+<td><code>order</code></td>
+<td><code>C</code> or <code>F</code> flattening order; default <code>C</code></td>
+</tr>
+<tr>
+<td><code>clim</code></td>
+<td>Optional <code>(vmin, vmax)</code> colour limits for mode plots</td>
+</tr>
+<tr>
+<td><code>target_dir</code></td>
+<td>Parent output directory; required when <code>save_results=True</code></td>
+</tr>
+<tr>
+<td><code>visualize</code></td>
+<td>Display figures interactively</td>
+</tr>
+<tr>
+<td><code>save_results</code></td>
+<td>Save arrays, CSV files and figures</td>
+</tr>
+<tr>
+<td><code>dpi</code></td>
+<td>Saved figure resolution; default <code>300</code></td>
+</tr>
+<tr>
+<td><code>progress</code></td>
+<td>Show progress bars; default <code>True</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="useful-attributes">Useful attributes</h3>
 <p>After <code>compute()</code> or <code>fit()</code> has run, the following attributes are
 available:</p>
-<hr />
-<p>attribute                           description</p>
-<hr />
-<p><code>dim</code>                               Spatial dimensions <code>(nx, ny)</code></p>
-<p><code>nt</code>                                Number of input snapshots</p>
-<p><code>mean</code>                              Removed temporal mean, shape <code>[N]</code></p>
-<p><code>s</code>                                 Retained singular values</p>
-<p><code>Vt</code>                                Transposed temporal eigenvectors
-                                      for the retained numerical rank</p>
-<p><code>energy_ratio</code>                      Cumulative energy ratio</p>
-<p><code>r</code>                                 Optimal rank for the requested
-                                      energy target</p>
-<p><code>m</code>                                 Number of modes selected for
-                                      plotting</p>
-<p><code>modes</code>                             Spatial modes, stored internally as
-                                      <code>[K, N]</code></p>
-<p><code>coeffs</code>                            Temporal coefficients, shape
-                                      <code>[K, Nt]</code></p>
-<p><code>out_dir</code>                           Output directory when saving is
-                                      enabled</p>
-<hr />
+<table>
+<thead>
+<tr>
+<th>attribute</th>
+<th>description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dim</code></td>
+<td>Spatial dimensions <code>(nx, ny)</code></td>
+</tr>
+<tr>
+<td><code>nt</code></td>
+<td>Number of input snapshots</td>
+</tr>
+<tr>
+<td><code>mean</code></td>
+<td>Removed temporal mean, shape <code>[N]</code></td>
+</tr>
+<tr>
+<td><code>s</code></td>
+<td>Retained singular values</td>
+</tr>
+<tr>
+<td><code>Vt</code></td>
+<td>Transposed temporal eigenvectors for the retained numerical rank</td>
+</tr>
+<tr>
+<td><code>energy_ratio</code></td>
+<td>Cumulative energy ratio</td>
+</tr>
+<tr>
+<td><code>r</code></td>
+<td>Optimal rank for the requested energy target</td>
+</tr>
+<tr>
+<td><code>m</code></td>
+<td>Number of modes selected for plotting</td>
+</tr>
+<tr>
+<td><code>modes</code></td>
+<td>Spatial modes, stored internally as <code>[K, N]</code></td>
+</tr>
+<tr>
+<td><code>coeffs</code></td>
+<td>Temporal coefficients, shape <code>[K, Nt]</code></td>
+</tr>
+<tr>
+<td><code>out_dir</code></td>
+<td>Output directory when saving is enabled</td>
+</tr>
+</tbody>
+</table>
 <p>The class provides <code>load_data()</code>, <code>compute()</code>, <code>plot_energy()</code>,
 <code>plot_modes()</code>, <code>plot_coefficients()</code>, <code>plot_psd()</code>,
 <code>reconstructed_data()</code> and <code>fit()</code>.</p>
@@ -1738,7 +1974,7 @@ requiring the full reconstructed matrix in memory.</p>
 <li>The number of plotted modes is separate from the optimal energy
     rank.</li>
 <li>The numerical rank is limited by the singular-value threshold
-    (10\^{-3}s_1).</li>
+    (<span class="arithmatex">\(10^{-3}s_1\)</span>).</li>
 <li>NaNs are handled using a NaN-aware mean; after mean removal, missing
     fluctuation values are set to zero. This permits computation but
     does not replace a physically justified missing-data treatment.</li>
