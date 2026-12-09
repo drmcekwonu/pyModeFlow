@@ -8,9 +8,9 @@ The version number is **not written in the code**: `setuptools-scm` reads it fro
 1. **GitHub repository.** Replace the placeholder user name everywhere, then push:
 
 ```bash
-   grep -rl drmcekwonu . | xargs sed -i 's/drmcekwonu/<drmcekwonu>/g'
+   grep -rl GITHUB-USERNAME . | xargs sed -i 's/GITHUB-USERNAME/<GITHUB-USERNAME>/g'
    git init -b main && git add . && git commit -m "Initial commit"
-   git remote add origin git@github.com:<drmcekwonu>/pyModeFlow.git
+   git remote add origin git@github.com:<GITHUB-USERNAME>/pyModeFlow.git
    git push -u origin main
    git tag v0.1.0 && git push origin v0.1.0        # first release (see below)
 ```
